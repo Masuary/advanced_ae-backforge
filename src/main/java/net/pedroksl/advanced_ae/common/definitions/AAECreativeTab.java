@@ -1,13 +1,11 @@
 package net.pedroksl.advanced_ae.common.definitions;
 
-import java.util.List;
-
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
 import net.pedroksl.advanced_ae.AdvancedAE;
-import net.pedroksl.ae2addonlib.registry.helpers.LibBlockDefinition;
-import net.pedroksl.ae2addonlib.registry.helpers.LibItemDefinition;
+import net.pedroksl.advanced_ae.registry.helpers.LibBlockDefinition;
+import net.pedroksl.advanced_ae.registry.helpers.LibItemDefinition;
 
 public final class AAECreativeTab extends CreativeModeTab {
 

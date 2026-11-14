@@ -1,5 +1,7 @@
 package net.pedroksl.advanced_ae.client.gui;
 
+import de.mari_023.ae2wtlib.wut.CycleTerminalButton;
+import de.mari_023.ae2wtlib.wut.IUniversalTerminalCapable;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.pedroksl.advanced_ae.gui.QuantumCrafterWirelessTermMenu;
@@ -9,9 +11,6 @@ import appeng.client.gui.widgets.BackgroundPanel;
 import appeng.client.gui.widgets.ToolboxPanel;
 import appeng.client.gui.widgets.UpgradesPanel;
 import appeng.menu.SlotSemantics;
-
-import de.mari_023.ae2wtlib.wut.CycleTerminalButton;
-import de.mari_023.ae2wtlib.wut.IUniversalTerminalCapable;
 
 public class QuantumCrafterWirelessTermScreen extends QuantumCrafterTermScreen<QuantumCrafterWirelessTermMenu>
         implements IUniversalTerminalCapable {

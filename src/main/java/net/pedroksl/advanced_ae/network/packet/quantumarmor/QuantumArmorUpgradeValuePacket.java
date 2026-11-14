@@ -4,7 +4,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.pedroksl.advanced_ae.common.items.upgrades.UpgradeType;
 import net.pedroksl.advanced_ae.gui.QuantumArmorConfigMenu;
-import net.pedroksl.ae2addonlib.network.AddonPacket;
+import net.pedroksl.advanced_ae.network.AddonPacket;
 
 public class QuantumArmorUpgradeValuePacket extends AddonPacket {
 

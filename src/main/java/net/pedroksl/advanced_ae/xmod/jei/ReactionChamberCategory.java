@@ -1,15 +1,21 @@
 package net.pedroksl.advanced_ae.xmod.jei;
 
 import java.util.Arrays;
+import java.util.List;
 
+import com.mojang.blaze3d.vertex.PoseStack;
+import mezz.jei.api.constants.VanillaTypes;
+import mezz.jei.api.forge.ForgeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.pedroksl.advanced_ae.AdvancedAE;
+import net.pedroksl.advanced_ae.client.widgets.FluidTankSlot;
 import net.pedroksl.advanced_ae.common.definitions.AAEBlocks;
 import net.pedroksl.advanced_ae.common.definitions.AAEText;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipe;
@@ -24,6 +30,7 @@ import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.helpers.IJeiHelpers;
 import mezz.jei.api.recipe.IFocusGroup;
+import mezz.jei.api.recipe.RecipeIngredientRole;
 import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.recipe.category.IRecipeCategory;
 
@@ -83,33 +90,56 @@ public class ReactionChamberCategory implements IRecipeCategory<ReactionChamberR
     }
 
     @Override
-    public void setRecipe(IRecipeLayoutBuilder builder, ReactionChamberRecipe recipe, IFocusGroup focuses) {
+    public IDrawable getBackground() {
+        return this.background;
+    }
+
+    @Override
+    public void setRecipe(IRecipeLayoutBuilder builder, ReactionChamberRecipe classRecipe, IFocusGroup focuses) {
         var index = 0;
-        var inputs = recipe.getInputs();
+        var inputs = classRecipe.getInputs();
         for (var in : inputs) {
             var x = 37 + index % 3 * 18;
             var y = 9 + index / 3 * 18;
             if (!in.isEmpty()) {
-                builder.addInputSlot(x, y)
+                builder.addSlot(RecipeIngredientRole.INPUT, x, y)
                         .addIngredients(
                                 Ingredient.of(Arrays.stream(in.getIngredient().getItems())
-                                        .map(oldStack -> oldStack.copyWithCount(in.getAmount()))));
+                                        .map(oldStack -> {
+                                            ItemStack copy = oldStack.copy();
+                                            copy.setCount(in.getAmount());
+                                            return copy;
+                                        })));
             }
             index++;
         }
 
-        if (recipe.getFluid() != null) {
-            var fluid = recipe.getFluid();
-            var slot = builder.addInputSlot(4, 6).setFluidRenderer(16000, false, 16, 58);
-            slot.addFluidStack(fluid.getIngredient(), fluid.getAmount());
+        if (classRecipe.getFluid() != null) {
+            var fluid = classRecipe.getFluid();
+            builder.addSlot(RecipeIngredientRole.INPUT, 4, 6)
+                    .setFluidRenderer(16000, false, 16, 58)
+                    .addIngredients(
+                            ForgeTypes.FLUID_STACK,
+                            java.util.List.of(new net.minecraftforge.fluids.FluidStack(
+                                    fluid.getIngredient(),
+                                    (int) fluid.getAmount()
+                            ))
+                    );
         }
 
-        if (recipe.isItemOutput()) {
-            builder.addOutputSlot(113, 28).addItemStack(recipe.getResultItem());
+        if (classRecipe.isItemOutput()) {
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 113, 28)
+                    .addItemStack(classRecipe.getResultItem());
         } else {
-            var slot = builder.addOutputSlot(146, 6).setFluidRenderer(16000, false, 16, 58);
-            slot.addFluidStack(
-                    recipe.getResultFluid().getFluid(), recipe.getResultFluid().getAmount());
+            builder.addSlot(RecipeIngredientRole.OUTPUT, 146, 6)
+                    .setFluidRenderer(16000, false, 16, 58)
+                    .addIngredients(
+                            ForgeTypes.FLUID_STACK,
+                            java.util.List.of(new net.minecraftforge.fluids.FluidStack(
+                                    classRecipe.getResultFluid().getFluid(),
+                                    (int) classRecipe.getResultFluid().getAmount()
+                            ))
+                    );
         }
     }
 
@@ -117,7 +147,7 @@ public class ReactionChamberCategory implements IRecipeCategory<ReactionChamberR
     public void draw(
             ReactionChamberRecipe recipe,
             IRecipeSlotsView recipeSlotsView,
-            GuiGraphics guiGraphics,
+            PoseStack guiGraphics,
             double mouseX,
             double mouseY) {
         this.background.draw(guiGraphics);
@@ -128,7 +158,11 @@ public class ReactionChamberCategory implements IRecipeCategory<ReactionChamberR
         var text = AAEText.ReactionChamberEnergy.text(recipe.getEnergy() / 1000);
         FormattedCharSequence formattedcharsequence = text.getVisualOrderText();
         var textX = getWidth() / 2 + 4 - font.width(formattedcharsequence) / 2;
-        guiGraphics.drawString(font, text, textX, 66, ChatFormatting.DARK_GRAY.getColor(), false);
+
+        Integer colorObj = ChatFormatting.DARK_GRAY.getColor();
+        int textColor = colorObj != null ? colorObj : 0x555555;
+
+        font.draw(guiGraphics, formattedcharsequence, textX, 66, textColor);
 
         bolt.draw(guiGraphics, textX - 12, 64);
     }

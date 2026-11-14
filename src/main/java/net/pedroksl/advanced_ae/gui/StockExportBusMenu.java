@@ -1,17 +1,17 @@
 package net.pedroksl.advanced_ae.gui;
 
+import appeng.menu.SlotSemantic;
+import appeng.menu.slot.FakeSlot;
+import appeng.menu.slot.OptionalFakeSlot;
+import appeng.util.ConfigMenuInventory;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
-import net.minecraft.world.inventory.Slot;
 import net.pedroksl.advanced_ae.common.definitions.AAEMenus;
 import net.pedroksl.advanced_ae.common.parts.StockExportBusPart;
-import net.pedroksl.ae2addonlib.api.ISetAmountMenuHost;
-import net.pedroksl.ae2addonlib.gui.SetAmountMenu;
-
+import net.pedroksl.advanced_ae.api.ISetAmountMenuHost;
 import appeng.api.stacks.GenericStack;
-import appeng.core.definitions.AEItems;
 import appeng.menu.MenuOpener;
 import appeng.menu.SlotSemantics;
 import appeng.menu.implementations.UpgradeableMenu;
@@ -27,23 +27,22 @@ public class StockExportBusMenu extends UpgradeableMenu<StockExportBusPart> impl
     public StockExportBusMenu(
             MenuType<? extends StockExportBusMenu> menuType, int id, Inventory ip, StockExportBusPart host) {
         super(menuType, id, ip, host);
-
         registerClientAction(OPEN_AMOUNT_MENU, Integer.class, this::openAmountMenu);
     }
 
     @Override
     protected void setupConfig() {
-        this.addExpandableConfigSlots(this.getHost().getConfig(), 1, 9, 0);
-    }
-
-    @Override
-    public boolean isSlotEnabled(int idx) {
-        int capacityUpgrades = this.getUpgrades().getInstalledUpgrades(AEItems.CAPACITY_CARD);
-        return idx < capacityUpgrades;
-    }
-
-    public boolean isConfigSlot(Slot slot) {
-        return this.getSlots(SlotSemantics.CONFIG).contains(slot);
+        ConfigMenuInventory inv = this.getHost().getConfig().createMenuWrapper();
+        SlotSemantic s = SlotSemantics.CONFIG;
+        this.addSlot(new FakeSlot(inv, 0), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 1, 1), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 2, 1), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 3, 1), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 4, 1), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 5, 2), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 6, 2), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 7, 2), s);
+        this.addSlot(new OptionalFakeSlot(inv, this, 8, 2), s);
     }
 
     public void openAmountMenu(int slotIndex) {

@@ -3,25 +3,30 @@ package net.pedroksl.advanced_ae;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.RecipeType;
+import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.client.event.ScreenEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import net.minecraftforge.eventbus.api.IEventBus;
+import net.minecraftforge.fml.InterModComms;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
+import net.minecraftforge.fml.event.lifecycle.InterModEnqueueEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
-import net.minecraftforge.registries.ForgeRegistries;
 import net.minecraftforge.event.RegistryEvent;
-import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.pedroksl.advanced_ae.common.definitions.*;
 import net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem;
 import net.pedroksl.advanced_ae.common.patterns.AdvPatternDetailsDecoder;
-import net.pedroksl.advanced_ae.events.AAELivingEntityEvents;
 import net.pedroksl.advanced_ae.events.AAEPlayerEvents;
 import net.pedroksl.advanced_ae.network.AAENetworkHandler;
+import net.pedroksl.advanced_ae.network.LibNetworkHandler; // From lib
+import net.pedroksl.advanced_ae.registry.helpers.LibMenus; // From lib
 import net.pedroksl.advanced_ae.recipes.InitRecipeSerializers;
 import net.pedroksl.advanced_ae.recipes.InitRecipeTypes;
+import net.pedroksl.advanced_ae.util.LibAddons; // From lib
 
 import appeng.api.crafting.PatternDetailsHelper;
 import appeng.api.features.GridLinkables;
@@ -43,13 +48,17 @@ public class AdvancedAE {
 
         AAEConfig.register(MOD_ID);
 
+        // Register registries from both AdvancedAE and Lib
         AAEItems.INSTANCE.register(eventBus);
         AAEBlocks.INSTANCE.register(eventBus);
         AAEBlockEntities.INSTANCE.register(eventBus);
         AAEFluids.INSTANCE.register(eventBus);
         AAEMenus.INSTANCE.register(eventBus);
 
+        LibMenus.INSTANCE.register(eventBus);
+
         eventBus.addListener(this::commonSetup);
+        eventBus.addListener(this::imc); // Added IMC event listener
         MinecraftForge.EVENT_BUS.register(this);
 
         eventBus.addListener(AdvancedAE::initUpgrades);
@@ -70,18 +79,31 @@ public class AdvancedAE {
 
     private void commonSetup(final FMLCommonSetupEvent event) {
         AAENetworkHandler.INSTANCE.init();
+        LibNetworkHandler.INSTANCE.init();
         PatternDetailsHelper.registerDecoder(AdvPatternDetailsDecoder.INSTANCE);
         initGridLinkables();
         AAEPlayerEvents.init();
     }
 
+    private void imc(InterModEnqueueEvent event) {
+        if (LibAddons.DARKMODEEVERYWHERE.isLoaded()) {
+            InterModComms.sendTo(
+                    LibAddons.DARKMODEEVERYWHERE.getModId(),
+                    "dme-shaderblacklist",
+                    () -> "net.pedroksl.advanced_ae.client.");
+        }
+    }
+
     public static void initGridLinkables() {
-
-
+        GridLinkables.register(AAEItems.QUANTUM_HELMET, IGridLinkedItem.LINKABLE_HANDLER);
+        GridLinkables.register(AAEItems.QUANTUM_CHESTPLATE, IGridLinkedItem.LINKABLE_HANDLER);
+        GridLinkables.register(AAEItems.QUANTUM_LEGGINGS, IGridLinkedItem.LINKABLE_HANDLER);
+        GridLinkables.register(AAEItems.QUANTUM_BOOTS, IGridLinkedItem.LINKABLE_HANDLER);
     }
 
     private static void initUpgrades(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            Upgrades.add(AEItems.SPEED_CARD, AAEBlocks.REACTION_CHAMBER, 4);
             Upgrades.add(AEItems.SPEED_CARD, AAEBlocks.QUANTUM_CRAFTER, 4);
             Upgrades.add(AEItems.REDSTONE_CARD, AAEBlocks.QUANTUM_CRAFTER, 1);
             Upgrades.add(AEItems.SPEED_CARD, AAEItems.STOCK_EXPORT_BUS.get(), 4);
@@ -99,7 +121,6 @@ public class AdvancedAE {
     public static ResourceLocation makeId(String id) {
         return new ResourceLocation(MOD_ID, id);
     }
-
 
     @SubscribeEvent
     public void onAdvancedAEScreenOpened(ScreenEvent.InitScreenEvent.Post event) {
@@ -129,25 +150,6 @@ public class AdvancedAE {
             Object point = resolve.invoke(widgetStyle, bounds);
             if (point != null) posField.set(toolbar, point);
         } catch (Throwable ignored) {
-        }
-    }
-
-    @SubscribeEvent
-    public void onRightClickWirelessAccessPoint(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getWorld().isClientSide()) return;
-        net.minecraft.world.entity.player.Player player = event.getPlayer();
-        net.minecraft.core.BlockPos pos = event.getPos();
-        net.minecraft.world.level.block.entity.BlockEntity be = event.getWorld().getBlockEntity(pos);
-        if (!(be instanceof appeng.api.implementations.blockentities.IWirelessAccessPoint)) return;
-        for (var stack : player.getInventory().items) {
-            if (stack != null && stack.getItem() instanceof net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem) {
-                net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem.LINKABLE_HANDLER.link(stack, pos.asLong());
-            }
-        }
-        for (var stack : player.getInventory().armor) {
-            if (stack != null && stack.getItem() instanceof net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem i) {
-                net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem.LINKABLE_HANDLER.link(stack, pos.asLong());
-            }
         }
     }
 }

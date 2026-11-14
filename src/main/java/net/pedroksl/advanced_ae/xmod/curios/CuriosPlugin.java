@@ -5,10 +5,11 @@ import net.minecraftforge.common.util.LazyOptional;
 
 import top.theillusivec4.curios.api.CuriosApi;
 import top.theillusivec4.curios.api.type.capability.ICuriosItemHandler;
+import top.theillusivec4.curios.common.CuriosHelper;
 
 public class CuriosPlugin {
 
     public static LazyOptional<ICuriosItemHandler> getCuriosInventory(Player player) {
-        return CuriosApi.getCuriosInventory(player);
+        return CuriosApi.getCuriosHelper().getCuriosHandler(player);
     }
 }

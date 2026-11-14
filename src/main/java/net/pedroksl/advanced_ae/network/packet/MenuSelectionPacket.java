@@ -2,7 +2,7 @@ package net.pedroksl.advanced_ae.network.packet;
 
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
-import net.pedroksl.ae2addonlib.network.AddonPacket;
+import net.pedroksl.advanced_ae.network.AddonPacket;
 
 public class MenuSelectionPacket extends AddonPacket {
 

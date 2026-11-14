@@ -12,21 +12,21 @@ import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.definitions.AAEConfig;
 import net.pedroksl.advanced_ae.common.definitions.AAEItems;
 import net.pedroksl.advanced_ae.common.definitions.AAEText;
-import net.pedroksl.ae2addonlib.registry.helpers.LibItemDefinition;
+import net.pedroksl.advanced_ae.registry.helpers.LibItemDefinition;
 
 public enum UpgradeType {
     EMPTY("Empty", null, SettingType.NONE, 0, ApplicationType.PASSIVE, AAEItems.QUANTUM_UPGRADE_BASE),
 
     WALK_SPEED(
             "Walk Speed",
-            null,
+            UpgradeCards::walkSpeed,
             SettingType.NUM_INPUT,
             10,
             ApplicationType.PASSIVE,
             AAEItems.WALK_SPEED_CARD),
     SPRINT_SPEED(
             "Sprint Speed",
-            null,
+            UpgradeCards::sprintSpeed,
             SettingType.NUM_INPUT,
             10,
             ApplicationType.PASSIVE,
@@ -34,7 +34,7 @@ public enum UpgradeType {
     STEP_ASSIST("Step Assist", null, SettingType.NUM_INPUT, 5, ApplicationType.PASSIVE_USE, AAEItems.STEP_ASSIST_CARD),
     JUMP_HEIGHT(
             "Jump Height",
-            null,
+            UpgradeCards::jumpHeight,
             SettingType.NUM_INPUT,
             10,
             ApplicationType.PASSIVE_USE,
@@ -43,7 +43,7 @@ public enum UpgradeType {
             "Lava Immunity", null, SettingType.NONE, 10, ApplicationType.PASSIVE_USE, AAEItems.LAVA_IMMUNITY_CARD),
     FLIGHT(
             "Flight",
-            null,
+            UpgradeCards::creativeFlight,
             SettingType.NUM_INPUT,
             10,
             ApplicationType.PASSIVE,
@@ -52,21 +52,21 @@ public enum UpgradeType {
             "Water Breathing", null, SettingType.NONE, 10, ApplicationType.PASSIVE_USE, AAEItems.WATER_BREATHING_CARD),
     AUTO_FEED(
             "Auto Feed",
-            null,
+            UpgradeCards::autoFeed,
             SettingType.FILTER,
             5,
             ApplicationType.PASSIVE,
             AAEItems.AUTO_FEED_CARD),
     AUTO_STOCK(
             "Auto Stock",
-            null,
+            UpgradeCards::autoStock,
             SettingType.FILTER,
             5,
             ApplicationType.PASSIVE,
             AAEItems.AUTO_STOCK_CARD),
     MAGNET(
             "Magnet",
-            null,
+            UpgradeCards::magnet,
             SettingType.NUM_AND_FILTER,
             5,
             ApplicationType.PASSIVE,
@@ -85,7 +85,7 @@ public enum UpgradeType {
     ATTACK_SPEED("Attack Speed", null, SettingType.NONE, 10, ApplicationType.BUFF, AAEItems.ATTACK_SPEED_CARD),
 
     LUCK("Luck Boost", null, SettingType.NONE, 10, ApplicationType.BUFF, AAEItems.LUCK_CARD),
-    REACH("Reach Boost", null, SettingType.NUM_INPUT, 10, ApplicationType.BUFF, AAEItems.REACH_CARD),
+    REACH("Reach Boost", UpgradeCards::swimSpeed, SettingType.NUM_INPUT, 10, ApplicationType.BUFF, AAEItems.REACH_CARD),
     SWIM_SPEED(
             "Swim Speed",
             null,
@@ -97,7 +97,7 @@ public enum UpgradeType {
     FLIGHT_DRIFT("No Flight Drift", null, SettingType.NUM_INPUT, 10, ApplicationType.BUFF, AAEItems.FLIGHT_DRIFT_CARD),
     CHARGING(
             "ME Recharging",
-            null,
+            UpgradeCards::recharging,
             SettingType.NONE,
             0,
             ApplicationType.PASSIVE,

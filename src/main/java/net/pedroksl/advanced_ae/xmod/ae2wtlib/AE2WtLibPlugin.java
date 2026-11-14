@@ -34,13 +34,13 @@ public class AE2WtLibPlugin {
     }
 
     public static void initUpgrades() {
-        if (AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL != null) {
-            Upgrades.add(
-                    AE2wtlib.QUANTUM_BRIDGE_CARD,
-                    AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL,
-                    1,
-                    AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL.asItem().getDescriptionId());
-        }
+//        if (AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL != null) {
+//            Upgrades.add(
+//                    AE2wtlib.QUANTUM_BRIDGE_CARD,
+//                    AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL,
+//                    1,
+//                    AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL.asItem().getDescriptionId());
+//        }
     }
 
     public static void initGridLinkables() {
@@ -52,8 +52,8 @@ public class AE2WtLibPlugin {
     }
 
     public static void initMenu() {
-        ForgeRegistries.MENU_TYPES.register(
-                AdvancedAE.makeId("wireless_quantum_crafter_terminal"), QuantumCrafterWirelessTermMenu.TYPE);
+//        ForgeRegistries.MENU_TYPES.register(
+//                AdvancedAE.makeId("wireless_quantum_crafter_terminal"), QuantumCrafterWirelessTermMenu.TYPE);
     }
 
     public static void initScreen() {

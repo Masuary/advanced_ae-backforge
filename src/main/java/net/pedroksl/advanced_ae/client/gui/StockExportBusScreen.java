@@ -3,7 +3,7 @@ package net.pedroksl.advanced_ae.client.gui;
 import java.util.ArrayList;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-
+import net.minecraft.world.inventory.ClickType;
 import net.pedroksl.advanced_ae.mixins.AbstractContainerScreenAccessor;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.network.chat.Component;
@@ -72,6 +72,17 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
     }
 
     @Override
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.minecraft != null && this.minecraft.options.keyPickItem.matches(keyCode, scanCode)) {
+            if (this.isValidSlot(this.hoveredSlot)) {
+                this.menu.openAmountMenu(this.hoveredSlot.index);
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
+
+    @Override
     public boolean mouseClicked(double xCoord, double yCoord, int btn) {
         assert this.minecraft != null;
 
@@ -79,10 +90,20 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
             Slot slot = ((AbstractContainerScreenAccessor)this).invokeFindSlot(xCoord, yCoord);
             if (this.isValidSlot(slot)) {
                 this.menu.openAmountMenu(slot.index);
+                return true;
             }
         }
 
         return super.mouseClicked(xCoord, yCoord, btn);
+    }
+
+    @Override
+    protected void slotClicked(@NotNull Slot slot, int slotId, int mouseButton, @NotNull ClickType type) {
+        if (type == ClickType.CLONE && this.isValidSlot(slot)) {
+            this.menu.openAmountMenu(slot.index);
+            return;
+        }
+        super.slotClicked(slot, slotId, mouseButton, type);
     }
 
     @Override
@@ -114,6 +135,6 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
     }
 
     boolean isValidSlot(Slot slot) {
-        return slot != null && slot.isActive() && slot.hasItem() && this.menu.isConfigSlot(slot);
+        return slot != null && slot.isActive() && slot.hasItem() && this.menu.isSlotEnabled(slot.index);
     }
 }

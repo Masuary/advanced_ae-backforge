@@ -1,8 +1,11 @@
 package net.pedroksl.advanced_ae.client;
 
 import net.pedroksl.advanced_ae.client.renderer.QuantumArmorRenderer;
+import net.pedroksl.advanced_ae.client.screens.SetAmountScreen;
+import net.pedroksl.advanced_ae.common.definitions.AAEHotkeysRegistry;
 import net.pedroksl.advanced_ae.common.items.armors.QuantumArmorBase;
 import net.pedroksl.advanced_ae.events.AAEClientPlayerEvents;
+import net.pedroksl.advanced_ae.registry.helpers.LibMenus;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -22,43 +25,25 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.client.gui.*;
-import net.pedroksl.advanced_ae.client.renderer.ReactionChamberTESR;
-import net.pedroksl.advanced_ae.common.blocks.AAECraftingUnitType;
 import net.minecraftforge.client.model.ModelLoaderRegistry;
-import net.pedroksl.advanced_ae.common.definitions.AAEBlockEntities;
 import net.pedroksl.advanced_ae.common.definitions.AAEFluids;
 import net.pedroksl.advanced_ae.common.definitions.AAECreativeTab;
-import net.pedroksl.advanced_ae.common.definitions.AAEItems;
 import net.pedroksl.advanced_ae.common.definitions.AAEMenus;
-import net.pedroksl.advanced_ae.gui.QuantumCrafterTermMenu;
 import net.pedroksl.advanced_ae.gui.StockExportBusMenu;
-import net.pedroksl.ae2addonlib.registry.helpers.LibTags;
-import net.pedroksl.ae2addonlib.util.Colors;
-
-import appeng.api.util.AEColor;
-import appeng.client.render.StaticItemColor;
-import appeng.client.render.crafting.CraftingCubeModel;
 import appeng.init.client.InitScreens;
 
-@SuppressWarnings("unused")
 @OnlyIn(Dist.CLIENT)
 public class AAEClient extends AdvancedAE {
     private static final Logger LOGGER = LoggerFactory.getLogger(AAEClient.class);
 
     private static AAEClient INSTANCE;
 
-    public AAEClient() {
-        super();
-
-        IEventBus eventBus = FMLJavaModLoadingContext.get().getModEventBus();
-
+    public AAEClient(IEventBus eventBus) {
+        INSTANCE = this;
 
         eventBus.addListener(AAEClient::initItemBlockRenderTypes);
-        eventBus.addListener(AAEClient::initRenderers);
-        eventBus.addListener(AAEClient::initRenderers);
         eventBus.addListener(AAEClient::initArmorRenderers);
-
-        INSTANCE = this;
+        eventBus.addListener(this::clientSetup);
 
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END) {
@@ -67,8 +52,6 @@ public class AAEClient extends AdvancedAE {
         });
 
         AAEClientPlayerEvents.init();
-
-        eventBus.addListener(this::clientSetup);
         registerKeyMappings();
     }
 
@@ -78,9 +61,7 @@ public class AAEClient extends AdvancedAE {
 
     private void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            Minecraft minecraft = Minecraft.getInstance();
             try {
-                if (AAECreativeTab.INSTANCE != null) {}
 
                 try {
                     ModelLoaderRegistry.registerLoader(
@@ -92,6 +73,7 @@ public class AAEClient extends AdvancedAE {
                 } catch (Throwable loaderErr) {
                     LOGGER.warn("AAE failed to register quantum formed model loader", loaderErr);
                 }
+                AAEHotkeysRegistry.INSTANCE.init();
                 initScreens();
                 InitScreens.init();
             } catch (Throwable e) {
@@ -146,6 +128,8 @@ public class AAEClient extends AdvancedAE {
                 AAEMenus.QUANTUM_ARMOR_NUM_INPUT.get(), QuantumArmorNumInputConfigScreen::new, "/screens/quantum_armor_num_input_config.json");
         InitScreens.register(
                 AAEMenus.QUANTUM_ARMOR_STYLE_CONFIG.get(), QuantumArmorStyleConfigScreen::new, "/screens/quantum_armor_style.json");
+        InitScreens.register(LibMenus.SET_AMOUNT.get(), SetAmountScreen::new, "/screens/set_amount.json");
+        InitScreens.register(LibMenus.OUTPUT_DIRECTION.get(), OutputDirectionScreen::new, "/screens/output_direction.json");
     }
 
     @SuppressWarnings("deprecation")

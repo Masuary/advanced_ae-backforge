@@ -3,6 +3,7 @@ package net.pedroksl.advanced_ae.gui;
 import java.util.ArrayList;
 import java.util.List;
 
+import appeng.api.stacks.GenericStack;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -11,15 +12,13 @@ import net.minecraftforge.fluids.FluidStack;
 import net.pedroksl.advanced_ae.common.definitions.AAEMenus;
 import net.pedroksl.advanced_ae.common.entities.ReactionChamberEntity;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipes;
-import net.pedroksl.ae2addonlib.api.IFluidTankHandler;
-import net.pedroksl.ae2addonlib.gui.OutputDirectionMenu;
-import net.pedroksl.ae2addonlib.network.LibNetworkHandler;
-import net.pedroksl.ae2addonlib.network.clientPacket.FluidTankStackUpdatePacket;
+import net.pedroksl.advanced_ae.api.IFluidTankHandler;
+import net.pedroksl.advanced_ae.network.LibNetworkHandler;
+import net.pedroksl.advanced_ae.network.clientPacket.FluidTankStackUpdatePacket;
 
 import appeng.api.config.Settings;
 import appeng.api.config.YesNo;
 import appeng.api.stacks.AEFluidKey;
-import appeng.api.stacks.GenericStack;
 import appeng.api.util.IConfigManager;
 import appeng.helpers.externalstorage.GenericStackInv;
 import appeng.menu.SlotSemantics;
@@ -32,22 +31,16 @@ import appeng.menu.slot.OutputSlot;
 public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
         implements IProgressProvider, IFluidTankHandler {
 
-    @GuiSync(2)
+    @GuiSync(10)
     public int maxProcessingTime = -1;
 
-    @GuiSync(3)
+    @GuiSync(11)
     public int processingTime = -1;
 
-    @GuiSync(4)
-    public long storedPower = 0;
-
-    @GuiSync(5)
-    public long maxPower = 0;
-
-    @GuiSync(7)
+    @GuiSync(12)
     public YesNo autoExport = YesNo.NO;
 
-    @GuiSync(8)
+    @GuiSync(13)
     public boolean showWarning = false;
 
     public final int INPUT_FLUID_SIZE = 16;
@@ -58,8 +51,10 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
     private static final String CONFIGURE_OUTPUT = "configureOutput";
 
     private final List<Slot> inputs = new ArrayList<>(9);
-
-    private final GenericStackInv clientTank = new GenericStackInv(null, GenericStackInv.Mode.STORAGE, 2);
+    
+    // Cached fluid states to prevent packet spamming every tick
+    private FluidStack lastInputFluid = null;
+    private FluidStack lastOutputFluid = null;
 
     public ReactionChamberMenu(int id, Inventory ip, ReactionChamberEntity host) {
         super(AAEMenus.REACTION_CHAMBER.get(), id, ip, host);
@@ -78,8 +73,17 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
         registerClientAction(CONFIGURE_OUTPUT, this::configureOutput);
     }
 
+    @Override
     protected void loadSettingsFromHost(IConfigManager cm) {
-        // autoExport setting unavailable in AE 1.18; keep default
+        if (cm.hasSetting(Settings.REDSTONE_CONTROLLED)) {
+            this.setRedStoneMode(cm.getSetting(Settings.REDSTONE_CONTROLLED));
+        }
+        if (cm.hasSetting(Settings.CRAFT_ONLY)) {
+            this.setCraftingMode(cm.getSetting(Settings.CRAFT_ONLY));
+        }
+//        if (cm.hasSetting(Settings.AUTO_EXPORT)) {
+//            this.autoExport = (YesNo) cm.getSetting(Settings.AUTO_EXPORT);
+//        }
     }
 
     @Override
@@ -89,22 +93,26 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
             this.maxProcessingTime = getHost().getMaxProcessingTime();
             this.processingTime = getHost().getProcessingTime();
             this.showWarning = getHost().showWarning();
-            this.storedPower = (long) getHost().getInternalCurrentPower();
-            this.maxPower = (long) getHost().getInternalMaxPower();
 
             var genInput = this.getHost().getTank().getStack(1);
             FluidStack inputFluid = FluidStack.EMPTY;
             if (genInput != null && genInput.what() != null) {
                 inputFluid = ((AEFluidKey) genInput.what()).toStack(((int) genInput.amount()));
             }
-            LibNetworkHandler.INSTANCE.sendTo(new FluidTankStackUpdatePacket(1, inputFluid), player);
+            if (!inputFluid.equals(lastInputFluid)) {
+                lastInputFluid = inputFluid;
+                LibNetworkHandler.INSTANCE.sendTo(new FluidTankStackUpdatePacket(1, inputFluid), player);
+            }
 
             var genOutput = this.getHost().getTank().getStack(0);
             FluidStack outputFluid = FluidStack.EMPTY;
             if (genOutput != null && genOutput.what() != null) {
                 outputFluid = ((AEFluidKey) genOutput.what()).toStack(((int) genOutput.amount()));
             }
-            LibNetworkHandler.INSTANCE.sendTo(new FluidTankStackUpdatePacket(0, outputFluid), player);
+            if (!outputFluid.equals(lastOutputFluid)) {
+                lastOutputFluid = outputFluid;
+                LibNetworkHandler.INSTANCE.sendTo(new FluidTankStackUpdatePacket(0, outputFluid), player);
+            }
         }
         super.standardDetectAndSendChanges();
     }
@@ -161,7 +169,8 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
 
         var locator = getLocator();
         if (locator != null && isServerSide()) {
-            OutputDirectionMenu.open(
+            // Ensure OutputDirectionMenu exists in your 1.18 library packages
+            net.pedroksl.advanced_ae.gui.OutputDirectionMenu.open(
                     ((ServerPlayer) this.getPlayer()),
                     getLocator(),
                     this.getHost().getAllowedOutputs());
@@ -187,6 +196,18 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
     }
 
     @Override
+    public boolean canExtractFromTank(int index) {
+        return true;
+    }
+
+    @Override
+    public boolean canInsertInto(int index) {
+        return index == 1;
+    }
+
+    private final GenericStackInv clientTank = new GenericStackInv(null, GenericStackInv.Mode.STORAGE, 2);
+
+    @Override
     public GenericStackInv getTank() {
         if (isClientSide()) {
             return this.clientTank;
@@ -200,15 +221,5 @@ public class ReactionChamberMenu extends UpgradeableMenu<ReactionChamberEntity>
         } else {
             this.clientTank.setStack(index, new GenericStack(AEFluidKey.of(stack.getFluid()), stack.getAmount()));
         }
-    }
-
-    @Override
-    public boolean canExtractFromTank(int index) {
-        return true;
-    }
-
-    @Override
-    public boolean canInsertInto(int index) {
-        return index == 1;
     }
 }

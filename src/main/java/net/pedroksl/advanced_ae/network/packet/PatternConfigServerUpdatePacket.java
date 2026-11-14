@@ -11,7 +11,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.pedroksl.advanced_ae.client.gui.QuantumCrafterConfigPatternScreen;
-import net.pedroksl.ae2addonlib.network.AddonPacket;
+import net.pedroksl.advanced_ae.network.AddonPacket;
 
 import appeng.api.stacks.AEKey;
 

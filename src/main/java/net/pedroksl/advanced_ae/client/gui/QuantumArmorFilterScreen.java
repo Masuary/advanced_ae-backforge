@@ -2,6 +2,7 @@ package net.pedroksl.advanced_ae.client.gui;
 
 import java.util.ArrayList;
 
+import net.pedroksl.advanced_ae.mixins.AbstractContainerScreenAccessor;
 import org.jetbrains.annotations.NotNull;
 import com.mojang.blaze3d.vertex.PoseStack;
 
@@ -27,15 +28,25 @@ public class QuantumArmorFilterScreen<M extends QuantumArmorFilterConfigMenu> ex
     }
 
     @Override
-    public boolean mouseClicked(double xCoord, double yCoord, int btn) {
-        if (this.menu.upgradeType == UpgradeType.AUTO_STOCK) {
-            assert this.minecraft != null;
+    public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
+        if (this.minecraft != null && this.minecraft.options.keyPickItem.matches(keyCode, scanCode)) {
+            if (this.isValidSlot(this.hoveredSlot)) {
+                this.menu.openAmountMenu(this.hoveredSlot.index);
+                return true;
+            }
+        }
+        return super.keyPressed(keyCode, scanCode, modifiers);
+    }
 
-            if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
-                Slot slot = this.hoveredSlot;
-                if (this.isValidSlot(slot)) {
-                    this.menu.openAmountMenu(slot.index);
-                }
+    @Override
+    public boolean mouseClicked(double xCoord, double yCoord, int btn) {
+        assert this.minecraft != null;
+
+        if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
+            Slot slot = ((AbstractContainerScreenAccessor)this).invokeFindSlot(xCoord, yCoord);
+            if (this.isValidSlot(slot)) {
+                this.menu.openAmountMenu(slot.index);
+                return true;
             }
         }
 

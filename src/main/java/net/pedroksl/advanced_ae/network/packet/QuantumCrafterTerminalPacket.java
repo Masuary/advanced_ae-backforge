@@ -7,7 +7,7 @@ import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.pedroksl.advanced_ae.client.gui.QuantumCrafterTermScreen;
-import net.pedroksl.ae2addonlib.network.AddonPacket;
+import net.pedroksl.advanced_ae.network.AddonPacket;
 
 /**
  * Sends the content for a single {@link net.pedroksl.advanced_ae.common.helpers.AutoCraftingContainer} shown in the

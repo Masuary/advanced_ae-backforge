@@ -3,7 +3,6 @@ package net.pedroksl.advanced_ae.network;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.network.packet.*;
 import net.pedroksl.advanced_ae.network.packet.quantumarmor.*;
-import net.pedroksl.ae2addonlib.network.NetworkHandler;
 
 public class AAENetworkHandler extends NetworkHandler {
 

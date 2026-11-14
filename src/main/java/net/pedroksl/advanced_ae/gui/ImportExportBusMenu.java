@@ -20,15 +20,4 @@ public class ImportExportBusMenu extends UpgradeableMenu<ImportExportBusPart> {
             MenuType<? extends ImportExportBusMenu> menuType, int id, Inventory ip, ImportExportBusPart host) {
         super(menuType, id, ip, host);
     }
-
-    @Override
-    protected void setupConfig() {
-        this.addExpandableConfigSlots(this.getHost().getConfig(), 1, 9, 0);
-    }
-
-    @Override
-    public boolean isSlotEnabled(int idx) {
-        int capacityUpgrades = this.getUpgrades().getInstalledUpgrades(AEItems.CAPACITY_CARD);
-        return idx < capacityUpgrades;
-    }
 }

@@ -3,7 +3,7 @@ package net.pedroksl.advanced_ae.common.blocks;
 import net.minecraft.world.item.Item;
 import net.pedroksl.advanced_ae.common.definitions.AAEBlocks;
 import net.pedroksl.advanced_ae.common.definitions.AAEConfig;
-import net.pedroksl.ae2addonlib.registry.helpers.LibBlockDefinition;
+import net.pedroksl.advanced_ae.registry.helpers.LibBlockDefinition;
 
 import appeng.block.crafting.ICraftingUnitType;
 

@@ -121,16 +121,22 @@ minecraft {
     }
 }
 
-// mixin {
-//     add sourceSets.main, "${mod_id}.refmap.json"
-// 
-//     config "${mod_id}.mixins.json"
-// }
+ mixin {
+     add sourceSets.main, "${mod_id}.refmap.json"
+
+     config "${mod_id}.mixins.json"
+ }
 
 sourceSets.main {
     // Exclude 1.20-only client/datagen/render code from the 1.18.2 port until migrated
     java {
         exclude 'net/pedroksl/ae2addonlib/datagen/**'
+        exclude 'net/pedroksl/advanced_ae/datagen/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/appflux/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/eae/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/apoth/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/appmek/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/jade/**'
     }
 }
 
@@ -157,6 +163,10 @@ repositories {
 dependencies {
     minecraft "net.minecraftforge:forge:${minecraft_version}-${forge_version}"
     implementation fg.deobf('curse.maven:applied-energistics-2-223794:4136407')
+    implementation fg.deobf("curse.maven:geckolib-388172:4181370")
+    implementation fg.deobf("curse.maven:applied-energistics-2-wireless-terminals-459929:4071160")
+    implementation fg.deobf("curse.maven:curios-309927:4985315")
+    implementation fg.deobf("curse.maven:jei-238222:8829822")
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")
@@ -181,12 +191,20 @@ dependencies {
 // When "copyIdeResources" is enabled, this will also run before the game launches in IDE environments.
 // See https://docs.gradle.org/current/dsl/org.gradle.language.jvm.tasks.ProcessResources.html
 tasks.named('processResources', ProcessResources).configure {
-    var replaceProperties = [minecraft_version   : minecraft_version, minecraft_version_range: minecraft_version_range,
-                             forge_version       : forge_version, forge_version_range: forge_version_range,
-                             loader_version_range: loader_version_range,
-                             mod_id              : mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version,
-                             mod_authors         : mod_authors, mod_description: mod_description,
-                             ae2_version          : ae2_version,]
+    var replaceProperties = [
+            minecraft_version        : minecraft_version,
+            minecraft_version_range  : minecraft_version_range,
+            forge_version            : forge_version,
+            forge_version_range      : forge_version_range,
+            loader_version_range     : loader_version_range,
+            mod_id                   : mod_id,
+            mod_name                 : mod_name,
+            mod_license              : mod_license,
+            mod_version              : mod_version,
+            mod_authors              : mod_authors,
+            mod_description          : mod_description,
+            ae2_version              : ae2_version
+    ]
 
     inputs.properties replaceProperties
 

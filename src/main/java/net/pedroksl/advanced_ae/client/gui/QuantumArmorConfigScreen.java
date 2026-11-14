@@ -30,7 +30,7 @@ import net.pedroksl.advanced_ae.network.AAENetworkHandler;
 import net.pedroksl.advanced_ae.network.packet.quantumarmor.QuantumArmorMagnetPacket;
 import net.pedroksl.advanced_ae.network.packet.quantumarmor.QuantumArmorUpgradeFilterPacket;
 import net.pedroksl.advanced_ae.network.packet.quantumarmor.QuantumArmorUpgradeValuePacket;
-import net.pedroksl.ae2addonlib.client.widgets.AddonIconButton;
+import net.pedroksl.advanced_ae.client.widgets.AddonIconButton;
 
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.style.Color;

@@ -2,13 +2,6 @@ package net.pedroksl.advanced_ae.mixins.appflux;
 
 import java.util.List;
 
-import com.glodblock.github.appflux.common.AFItemAndBlock;
-import com.glodblock.github.appflux.common.me.energy.EnergyHandler;
-import com.glodblock.github.appflux.common.me.service.EnergyDistributeService;
-import com.glodblock.github.appflux.common.me.service.IEnergyDistributor;
-import com.glodblock.github.appflux.util.AFUtil;
-import com.glodblock.github.appflux.util.helpers.INeighborListener;
-
 import org.jetbrains.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;

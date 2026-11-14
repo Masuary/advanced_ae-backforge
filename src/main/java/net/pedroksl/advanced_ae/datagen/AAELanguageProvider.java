@@ -1,20 +1,19 @@
 package net.pedroksl.advanced_ae.datagen;
 
+import net.minecraft.data.DataGenerator;
 import org.jetbrains.annotations.NotNull;
 
 import net.minecraft.Util;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraftforge.common.data.LanguageProvider;
-import net.minecraftforge.fluids.FluidType;
 import net.minecraftforge.registries.ForgeRegistries;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.definitions.*;
 import net.pedroksl.advanced_ae.common.items.upgrades.UpgradeType;
 
+
 public class AAELanguageProvider extends LanguageProvider {
-    public AAELanguageProvider(PackOutput output) {
+    public AAELanguageProvider(DataGenerator output) {
         super(output, AdvancedAE.MOD_ID, "en_us");
     }
 
@@ -29,7 +28,6 @@ public class AAELanguageProvider extends LanguageProvider {
         }
 
         for (var fluid : AAEFluids.INSTANCE.getFluids()) {
-            add(fluid.fluidType(), fluid.englishName());
             add(fluid.flowing(), fluid.englishName());
             add(fluid.source(), fluid.englishName());
             add(fluid.block(), fluid.englishName());
@@ -57,16 +55,11 @@ public class AAELanguageProvider extends LanguageProvider {
         add("curios.identifier.adv_pattern_encoder", "Pattern Encoder");
     }
 
-    public void add(FluidType key, String englishName) {
+    public void add(Fluid key, String englishName) {
         add(
                 Util.makeDescriptionId(
-                        "fluid_type", ForgeRegistries.FLUID_TYPES.get().getKey(key)),
+                        "fluid_type", ForgeRegistries.FLUIDS.getKey(key)),
                 englishName);
-    }
-
-    @SuppressWarnings("deprecation")
-    public void add(Fluid key, String englishName) {
-        add(Util.makeDescriptionId("fluid", BuiltInRegistries.FLUID.getKey(key)), englishName);
     }
 
     @NotNull

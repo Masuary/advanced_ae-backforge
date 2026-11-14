@@ -3,7 +3,7 @@ package net.pedroksl.advanced_ae.client.gui.widgets;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.resources.ResourceLocation;
 import net.pedroksl.advanced_ae.AdvancedAE;
-import net.pedroksl.ae2addonlib.client.widgets.IBlitterIcon;
+import net.pedroksl.advanced_ae.client.widgets.IBlitterIcon;
 
 public enum AAEIcon implements IBlitterIcon {
     ME_EXPORT_ON(0, 0),

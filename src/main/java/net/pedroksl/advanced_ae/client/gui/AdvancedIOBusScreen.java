@@ -28,19 +28,4 @@ public class AdvancedIOBusScreen extends StockExportBusScreen<AdvancedIOBusMenu>
 
         this.regulateButton.set(getMenu().getRegulate());
     }
-
-
-    @Override
-    public boolean mouseClicked(double xCoord, double yCoord, int btn) {
-        assert this.minecraft != null;
-
-        if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
-            Slot slot = ((AbstractContainerScreenAccessor)this).invokeFindSlot(xCoord, yCoord);
-            if (this.isValidSlot(slot)) {
-                this.menu.openAmountMenu(slot.index);
-            }
-        }
-
-        return super.mouseClicked(xCoord, yCoord, btn);
-    }
 }

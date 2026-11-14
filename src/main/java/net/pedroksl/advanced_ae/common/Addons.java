@@ -1,6 +1,6 @@
 package net.pedroksl.advanced_ae.common;
 
-import net.pedroksl.ae2addonlib.util.AddonEnum;
+import net.pedroksl.advanced_ae.util.AddonEnum;
 
 public enum Addons implements AddonEnum {
     EXPATTERNPROVIDER("Extended AE"),

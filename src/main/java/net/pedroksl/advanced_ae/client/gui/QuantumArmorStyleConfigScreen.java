@@ -5,8 +5,6 @@ import java.util.List;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.mojang.blaze3d.vertex.PoseStack;
-
-import net.minecraft.client.gui.GuiComponent;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -18,8 +16,8 @@ import net.pedroksl.advanced_ae.common.items.armors.QuantumArmorBase;
 import net.pedroksl.advanced_ae.gui.QuantumArmorStyleConfigMenu;
 import net.pedroksl.advanced_ae.network.AAENetworkHandler;
 import net.pedroksl.advanced_ae.network.packet.quantumarmor.QuantumArmorStylePacket;
-import net.pedroksl.ae2addonlib.client.widgets.AddonIconButton;
-import net.pedroksl.ae2addonlib.client.widgets.ColorPicker;
+import net.pedroksl.advanced_ae.client.widgets.AddonIconButton;
+import net.pedroksl.advanced_ae.client.widgets.ColorPicker;
 
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.AESubScreen;

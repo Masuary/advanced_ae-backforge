@@ -3,7 +3,7 @@ package net.pedroksl.advanced_ae.client.gui;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.pedroksl.advanced_ae.gui.QuantumArmorNumInputConfigMenu;
-import net.pedroksl.ae2addonlib.client.widgets.AddonSlider;
+import net.pedroksl.advanced_ae.client.widgets.AddonSlider;
 
 import appeng.client.gui.AEBaseScreen;
 import appeng.client.gui.implementations.AESubScreen;

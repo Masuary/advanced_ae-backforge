@@ -1,13 +1,12 @@
 package net.pedroksl.advanced_ae.client.gui.widgets;
 
-import java.util.*;
 import java.util.function.Predicate;
 
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.api.AAESettings;
 import net.pedroksl.advanced_ae.api.ShowQuantumCrafters;
 import net.pedroksl.advanced_ae.common.definitions.AAEText;
-import net.pedroksl.ae2addonlib.client.widgets.AddonSettingToggleButton;
+import net.pedroksl.advanced_ae.client.widgets.AddonSettingToggleButton;
 
 import appeng.api.config.Setting;
 import appeng.api.config.YesNo;

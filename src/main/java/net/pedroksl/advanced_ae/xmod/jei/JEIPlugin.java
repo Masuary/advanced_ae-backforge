@@ -39,7 +39,7 @@ public class JEIPlugin implements IModPlugin {
         RecipeManager recipeManager = Minecraft.getInstance().level.getRecipeManager();
         registration.addRecipes(
                 ReactionChamberCategory.RECIPE_TYPE,
-                List.copyOf(recipeManager.byType(ReactionChamberRecipe.TYPE).values()));
+                List.copyOf(recipeManager.getAllRecipesFor(ReactionChamberRecipe.TYPE)));
     }
 
     @Override

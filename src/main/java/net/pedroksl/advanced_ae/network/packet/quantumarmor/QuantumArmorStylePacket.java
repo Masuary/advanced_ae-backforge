@@ -6,7 +6,7 @@ import java.util.List;
 import net.minecraft.network.FriendlyByteBuf;
 import net.minecraft.server.level.ServerPlayer;
 import net.pedroksl.advanced_ae.gui.QuantumArmorStyleConfigMenu;
-import net.pedroksl.ae2addonlib.network.AddonPacket;
+import net.pedroksl.advanced_ae.network.AddonPacket;
 
 public class QuantumArmorStylePacket extends AddonPacket {
 

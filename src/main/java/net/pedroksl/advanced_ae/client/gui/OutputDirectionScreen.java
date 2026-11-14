@@ -8,10 +8,10 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
-import net.pedroksl.ae2addonlib.client.widgets.AddonActionButton;
-import net.pedroksl.ae2addonlib.client.widgets.AddonActionItems;
-import net.pedroksl.ae2addonlib.client.widgets.OutputDirectionButton;
-import net.pedroksl.ae2addonlib.gui.OutputDirectionMenu;
+import net.pedroksl.advanced_ae.client.widgets.AddonActionButton;
+import net.pedroksl.advanced_ae.client.widgets.AddonActionItems;
+import net.pedroksl.advanced_ae.client.widgets.OutputDirectionButton;
+import net.pedroksl.advanced_ae.gui.OutputDirectionMenu;
 
 import appeng.api.orientation.RelativeSide;
 import appeng.client.gui.AEBaseScreen;

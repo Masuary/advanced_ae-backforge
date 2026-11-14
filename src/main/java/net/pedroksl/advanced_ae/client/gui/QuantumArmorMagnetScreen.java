@@ -5,8 +5,8 @@ import net.minecraft.world.entity.player.Inventory;
 import net.pedroksl.advanced_ae.client.gui.widgets.AAEIcon;
 import net.pedroksl.advanced_ae.common.items.upgrades.UpgradeType;
 import net.pedroksl.advanced_ae.gui.QuantumArmorMagnetMenu;
-import net.pedroksl.ae2addonlib.client.widgets.AddonSlider;
-import net.pedroksl.ae2addonlib.client.widgets.AddonToggleButton;
+import net.pedroksl.advanced_ae.client.widgets.AddonSlider;
+import net.pedroksl.advanced_ae.client.widgets.AddonToggleButton;
 
 import appeng.client.gui.style.ScreenStyle;
 

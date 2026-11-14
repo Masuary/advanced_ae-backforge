@@ -36,12 +36,12 @@ public class QuantumCrafterWirelessTermMenu extends QuantumCrafterTermMenu {
             addSlot(slot, SlotSemantics.UPGRADE);
         }
 
-        addSlot(
-                new RestrictedInputSlot(
-                        RestrictedInputSlot.PlacableItemType.QE_SINGULARITY,
-                        this.host.getSubInventory(WTMenuHost.INV_SINGULARITY),
-                        0),
-                AE2wtlibSlotSemantics.SINGULARITY);
+//        addSlot(
+//                new RestrictedInputSlot(
+//                        RestrictedInputSlot.PlacableItemType.QE_SINGULARITY,
+//                        this.host.getInventory(WTMenuHost.INV_SINGULARITY),
+//                        0),
+//                AE2wtlibSlotSemantics.SINGULARITY);
     }
 
     @Override

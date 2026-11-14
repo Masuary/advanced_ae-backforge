@@ -2,6 +2,7 @@ package net.pedroksl.advanced_ae.common.items.upgrades;
 
 import java.util.List;
 
+import net.pedroksl.advanced_ae.common.items.armors.QuantumArmorBase;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.network.chat.Component;
@@ -49,5 +50,8 @@ public class QuantumUpgradeBaseItem extends Item {
         for (var equip : list) {
             lines.add(new TranslatableComponent(equip.getDescriptionId()).withStyle(Tooltips.NORMAL_TOOLTIP_TEXT));
         }
+        QuantumArmorBase.upgradeAvailableFor(type).forEach(quantumArmorBase -> {
+            lines.add(quantumArmorBase.getDefaultInstance().getDisplayName());
+        });
     }
 }

@@ -2,8 +2,9 @@ package net.pedroksl.advanced_ae.datagen;
 
 import java.util.Objects;
 
-import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -30,10 +31,10 @@ public final class AAEConventionTags {
     public static final TagKey<Item> SHATTERED_SINGULARITY = tag("c:dusts/shattered_singularity");
 
     private static TagKey<Item> tag(String name) {
-        return TagKey.create(Registries.ITEM, Objects.requireNonNull(ResourceLocation.tryParse(name)));
+       return ItemTags.create(Objects.requireNonNull(ResourceLocation.tryParse(name)));
     }
 
     private static TagKey<Block> blockTag(String name) {
-        return TagKey.create(Registries.BLOCK, Objects.requireNonNull(ResourceLocation.tryParse(name)));
+        return BlockTags.create(Objects.requireNonNull(ResourceLocation.tryParse(name)));
     }
 }

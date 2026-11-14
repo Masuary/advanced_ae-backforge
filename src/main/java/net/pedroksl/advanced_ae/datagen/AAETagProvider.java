@@ -20,7 +20,7 @@ import net.minecraftforge.common.Tags;
 import net.minecraftforge.common.data.ExistingFileHelper;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.definitions.*;
-import net.pedroksl.ae2addonlib.registry.helpers.LibBlockDefinition;
+import net.pedroksl.advanced_ae.registry.helpers.LibBlockDefinition;
 
 import appeng.datagen.providers.tags.ConventionTags;
 

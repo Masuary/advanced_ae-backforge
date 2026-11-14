@@ -7,7 +7,7 @@ import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.client.AAEHotkeys;
 import net.pedroksl.advanced_ae.common.helpers.ToggleUpgradeCardAction;
 import net.pedroksl.advanced_ae.common.items.upgrades.UpgradeType;
-import net.pedroksl.ae2addonlib.registry.HotkeyRegistry;
+import net.pedroksl.advanced_ae.registry.HotkeyRegistry;
 
 public final class AAEHotkeysRegistry extends HotkeyRegistry {
 

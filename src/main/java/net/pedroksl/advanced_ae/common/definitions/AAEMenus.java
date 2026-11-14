@@ -20,7 +20,7 @@ import net.pedroksl.advanced_ae.gui.advpatternprovider.AdvPatternProviderMenu;
 import net.pedroksl.advanced_ae.gui.advpatternprovider.SmallAdvPatternProviderMenu;
 import net.pedroksl.advanced_ae.gui.patternencoder.AdvPatternEncoderMenu;
 import net.pedroksl.advanced_ae.gui.quantumcomputer.QuantumComputerMenu;
-import net.pedroksl.ae2addonlib.registry.MenuRegistry;
+import net.pedroksl.advanced_ae.registry.MenuRegistry;
 
 import appeng.api.storage.ISubMenuHost;
 import appeng.menu.AEBaseMenu;

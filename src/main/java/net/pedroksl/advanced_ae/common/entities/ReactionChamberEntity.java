@@ -28,8 +28,8 @@ import net.pedroksl.advanced_ae.common.definitions.AAEBlocks;
 import net.pedroksl.advanced_ae.common.definitions.AAEMenus;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipe;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipes;
-import net.pedroksl.ae2addonlib.api.IDirectionalOutputHost;
-import net.pedroksl.ae2addonlib.recipes.IngredientStack;
+import net.pedroksl.advanced_ae.api.IDirectionalOutputHost;
+import net.pedroksl.advanced_ae.recipes.IngredientStack;
 
 import appeng.api.behaviors.ExternalStorageStrategy;
 import appeng.api.config.*;

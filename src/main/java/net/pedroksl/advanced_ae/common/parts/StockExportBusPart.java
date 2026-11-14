@@ -2,6 +2,8 @@ package net.pedroksl.advanced_ae.common.parts;
 
 import java.util.ArrayList;
 
+import appeng.api.config.RedstoneMode;
+import net.pedroksl.advanced_ae.mixins.IOBusPartAccessor;
 import org.jetbrains.annotations.NotNull;
 
 import net.minecraft.core.BlockPos;
@@ -17,7 +19,6 @@ import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.definitions.AAEMenus;
 import net.pedroksl.advanced_ae.common.helpers.StorageReader;
 import net.pedroksl.advanced_ae.common.helpers.StorageReaderImpl;
-import net.pedroksl.advanced_ae.mixins.MixinIOBusPartInvoker;
 import appeng.api.behaviors.StackTransferContext;
 import appeng.api.config.Actionable;
 import appeng.api.config.Settings;
@@ -87,7 +88,9 @@ public class StockExportBusPart extends ExportBusPart implements ISubMenuHost {
             this.config = ConfigInventory.configStacks(
                     StackWorldBehaviors.hasExportStrategyFilter(),
                     63,
-                    () -> ((MixinIOBusPartInvoker) this).callUpdateState(),
+                    () -> {
+                        ((IOBusPartAccessor)this).callUpdateState();
+                    },
                     true);
         }
 

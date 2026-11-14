@@ -16,8 +16,8 @@ import net.minecraft.world.level.block.WallBlock;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.blocks.*;
 import net.pedroksl.advanced_ae.common.items.AAECraftingBlockItem;
-import net.pedroksl.ae2addonlib.registry.BlockRegistry;
-import net.pedroksl.ae2addonlib.registry.helpers.LibBlockDefinition;
+import net.pedroksl.advanced_ae.registry.BlockRegistry;
+import net.pedroksl.advanced_ae.registry.helpers.LibBlockDefinition;
 
 import appeng.block.AEBaseBlockItem;
 import appeng.decorative.AEDecorativeBlock;

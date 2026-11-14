@@ -16,8 +16,8 @@ import net.pedroksl.advanced_ae.api.AAESettings;
 import net.pedroksl.advanced_ae.client.gui.widgets.AAESettingToggleButton;
 import net.pedroksl.advanced_ae.common.definitions.AAEText;
 import net.pedroksl.advanced_ae.gui.QuantumCrafterMenu;
-import net.pedroksl.ae2addonlib.client.widgets.AddonActionItems;
-import net.pedroksl.ae2addonlib.client.widgets.ToolbarActionButton;
+import net.pedroksl.advanced_ae.client.widgets.AddonActionItems;
+import net.pedroksl.advanced_ae.client.widgets.ToolbarActionButton;
 
 import appeng.api.config.RedstoneMode;
 import appeng.api.config.Settings;
@@ -32,7 +32,6 @@ import appeng.client.gui.widgets.IconButton;
 import appeng.client.gui.widgets.ServerSettingToggleButton;
 import appeng.client.gui.widgets.SettingToggleButton;
 import appeng.core.definitions.AEItems;
-import appeng.core.localization.Tooltips;
 import appeng.menu.SlotSemantics;
 
 public class QuantumCrafterScreen extends UpgradeableScreen<QuantumCrafterMenu> {

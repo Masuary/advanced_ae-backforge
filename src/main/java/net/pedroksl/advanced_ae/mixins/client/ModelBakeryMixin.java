@@ -9,17 +9,15 @@ import net.minecraft.client.resources.model.ModelBakery;
 import net.minecraft.client.resources.model.UnbakedModel;
 import net.minecraft.resources.ResourceLocation;
 
-/**
- * Replicates AE2's own {@link appeng.mixins.ModelBakeryMixin} for models from the AAE namespace.
- */
+
 @Mixin(ModelBakery.class)
 public abstract class ModelBakeryMixin {
-    @Inject(method = "getModel", at = @At("HEAD"), cancellable = true)
-    private void loadModelHook(ResourceLocation id, CallbackInfoReturnable<UnbakedModel> cir) {
-        var model = BuiltInModelHooksAccessor.getBuiltInModels().get(id);
-
-        if (model != null) {
-            cir.setReturnValue(model);
-        }
-    }
+//    @Inject(method = "getModel", at = @At("HEAD"), cancellable = true)
+//    private void loadModelHook(ResourceLocation id, CallbackInfoReturnable<UnbakedModel> cir) {
+//        var model = BuiltInModelHooksAccessor.getBuiltInModels().get(id);
+//
+//        if (model != null) {
+//            cir.setReturnValue(model);
+//        }
+//    }
 }

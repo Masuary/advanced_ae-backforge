@@ -21,8 +21,8 @@ import net.pedroksl.advanced_ae.common.definitions.AAEText;
 import net.pedroksl.advanced_ae.gui.QuantumCrafterConfigPatternMenu;
 import net.pedroksl.advanced_ae.network.AAENetworkHandler;
 import net.pedroksl.advanced_ae.network.packet.SetStockAmountPacket;
-import net.pedroksl.ae2addonlib.client.widgets.AddonIconButton;
-import net.pedroksl.ae2addonlib.client.widgets.NumberTextField;
+import net.pedroksl.advanced_ae.client.widgets.AddonIconButton;
+import net.pedroksl.advanced_ae.client.widgets.NumberTextField;
 
 import appeng.api.stacks.AEKey;
 import appeng.client.gui.AEBaseScreen;

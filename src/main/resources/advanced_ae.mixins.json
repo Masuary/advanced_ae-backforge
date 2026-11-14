@@ -1,0 +1,18 @@
+{
+  "required": false,
+  "minVersion": "0.8.3",
+  "package": "net.pedroksl.advanced_ae.mixins",
+  "plugin": "net.pedroksl.advanced_ae.mixins.AAEMixinPlugin",
+  "refmap": "mixins.advanced_ae.refmap.json",
+  "compatibilityLevel": "JAVA_11",
+  "mixins": [
+    "IOBusPartAccessor",
+    "PatternProviderLogicAccessor",
+    "cpu.MixinCraftingCPUMenu",
+    "cpu.MixinCraftingService"
+  ],
+  "client": [
+    "AbstractContainerScreenAccessor"
+  ],
+  "server": []
+}

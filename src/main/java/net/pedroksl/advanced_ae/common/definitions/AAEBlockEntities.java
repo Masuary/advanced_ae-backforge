@@ -5,8 +5,8 @@ import java.util.function.Supplier;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.entities.*;
-import net.pedroksl.ae2addonlib.registry.BlockEntityRegistry;
-import net.pedroksl.ae2addonlib.registry.helpers.LibBlockDefinition;
+import net.pedroksl.advanced_ae.registry.BlockEntityRegistry;
+import net.pedroksl.advanced_ae.registry.helpers.LibBlockDefinition;
 
 import appeng.block.AEBaseEntityBlock;
 import appeng.blockentity.AEBaseBlockEntity;

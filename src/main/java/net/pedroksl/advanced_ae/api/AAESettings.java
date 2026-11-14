@@ -1,8 +1,6 @@
 package net.pedroksl.advanced_ae.api;
 
 import net.pedroksl.advanced_ae.AdvancedAE;
-import net.pedroksl.ae2addonlib.api.SettingsRegistry;
-
 import appeng.api.config.Setting;
 import appeng.api.config.YesNo;
 

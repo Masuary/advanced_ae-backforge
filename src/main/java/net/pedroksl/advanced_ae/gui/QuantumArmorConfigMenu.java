@@ -54,7 +54,7 @@ public class QuantumArmorConfigMenu extends AEBaseMenu implements ISubMenuHost, 
         this.host = host;
         this.createPlayerInventorySlots(playerInventory);
 
-        this.inputSlot = this.addSlot(new UpgradeSlot(host.getInventory(), 0), SlotSemantics.MACHINE_INPUT);
+        this.inputSlot = this.addSlot(new UpgradeSlot(host.getInternalInventory(), 0), SlotSemantics.MACHINE_INPUT);
 
         int indexOfFirstQuantum = -1;
         for (int i = 3; i >= 0; i--) {

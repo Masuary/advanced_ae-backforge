@@ -1,4 +1,6 @@
 package net.pedroksl.advanced_ae.events;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.pedroksl.advanced_ae.common.Addons;
 
 import net.minecraft.client.Minecraft;
@@ -32,6 +34,7 @@ public class AAEPlayerEvents {
         MinecraftForge.EVENT_BUS.addListener(AAEPlayerEvents::playerTickStart);
         MinecraftForge.EVENT_BUS.addListener(AAEPlayerEvents::playerTickEnd);
         MinecraftForge.EVENT_BUS.addListener(AAEPlayerEvents::onStartTracking);
+        MinecraftForge.EVENT_BUS.addListener(AAEPlayerEvents::onLivingHurt);
     }
 
     @SuppressWarnings("deprecation")
@@ -59,9 +62,28 @@ public class AAEPlayerEvents {
         }
     }
 
+    @SubscribeEvent
+    public static void onLivingHurt(LivingHurtEvent event) {
+        if (!(event.getEntity() instanceof Player player)) {
+            return;
+        }
+
+        ItemStack chestplate = player.getItemBySlot(EquipmentSlot.CHEST);
+
+        if (chestplate.getItem() instanceof QuantumChestplate quantumChestplate
+                && quantumChestplate.isUpgradeEnabledAndPowered(
+                chestplate, UpgradeType.LAVA_IMMUNITY)) {
+
+            if (event.getSource().isFire()) {
+                player.clearFire();
+                event.setCanceled(true);
+            }
+        }
+    }
+
     public static void playerTickStart(TickEvent.PlayerTickEvent event) {
         if (event.phase != TickEvent.Phase.START) return;
-
+        if (event.player.level.isClientSide) return;
         Player player = event.player;
 
         if (false && player.getPersistentData().getBoolean("aaeFlightCard")) {
@@ -72,6 +94,9 @@ public class AAEPlayerEvents {
         }
 
         var nv = player.getEffect(MobEffects.NIGHT_VISION);
+        var wb = player.getEffect(MobEffects.WATER_BREATHING);
+        var jh = player.getEffect(MobEffects.JUMP);
+
         ItemStack stack = player.getItemBySlot(EquipmentSlot.HEAD);
         if (!stack.isEmpty()) {
             if (stack.getItem() instanceof QuantumHelmet helmet) {
@@ -82,17 +107,48 @@ public class AAEPlayerEvents {
                         helmet.consumeEnergy(player, stack, UpgradeType.NIGHT_VISION);
                     }
                 }
+
+                if (helmet.isUpgradeEnabledAndPowered(stack, UpgradeType.WATER_BREATHING)) {
+                    if (wb == null || wb.getDuration() < 210) {
+                        stack.getOrCreateTag().putBoolean(AAENbt.WATER_BREATHING_ACTIVATED, true);
+                        player.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, 210, 0, false, false, false));
+                        helmet.consumeEnergy(player, stack, UpgradeType.WATER_BREATHING);
+                    }
+                }
             }
+
             if (stack.getOrCreateTag().getBoolean(AAENbt.NIGHT_VISION_ACTIVATED)) {
                 if (nv != null && nv.getDuration() < 210) {
                     player.removeEffect(MobEffects.NIGHT_VISION);
                     stack.removeTagKey(AAENbt.NIGHT_VISION_ACTIVATED);
                 }
             }
+
+            if (stack.getOrCreateTag().getBoolean(AAENbt.WATER_BREATHING_ACTIVATED)) {
+                if (wb != null && wb.getDuration() < 210) {
+                    player.removeEffect(MobEffects.WATER_BREATHING);
+                    stack.removeTagKey(AAENbt.WATER_BREATHING_ACTIVATED);
+                }
+            }
         }
 
         ItemStack bootStack = player.getItemBySlot(EquipmentSlot.FEET);
         if (bootStack.getItem() instanceof QuantumBoots boots) {
+            if (boots.isUpgradeEnabledAndPowered(bootStack, UpgradeType.JUMP_HEIGHT)) {
+                if (jh == null || jh.getDuration() < 210) {
+                    bootStack.getOrCreateTag().putBoolean(AAENbt.JUMP_HEIGHT_ACTIVATED, true);
+                    player.addEffect(new MobEffectInstance(
+                            MobEffects.JUMP, 210, 1, false, false, false));
+                    boots.consumeEnergy(player, bootStack, UpgradeType.JUMP_HEIGHT);
+                }
+            }
+
+            if (bootStack.getOrCreateTag().getBoolean(AAENbt.JUMP_HEIGHT_ACTIVATED)) {
+                if (jh != null && jh.getDuration() < 210) {
+                    player.removeEffect(MobEffects.JUMP);
+                    bootStack.removeTagKey(AAENbt.JUMP_HEIGHT_ACTIVATED);
+                }
+            }
             var upgrade = UpgradeType.FLIGHT_DRIFT;
             if (player.getAbilities().flying && boots.isUpgradeEnabledAndPowered(bootStack, upgrade)) {
                 if (player.getPersistentData().getBoolean(NO_KEY_DATA)) {

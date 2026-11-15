@@ -23,6 +23,15 @@ import net.minecraftforge.fml.ModList;
 import net.pedroksl.advanced_ae.network.LibNetworkHandler;
 import net.pedroksl.advanced_ae.network.serverPacket.FluidTankItemUsePacket;
 import appeng.client.gui.AEBaseScreen;
+import java.util.List;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import net.minecraft.client.renderer.GameRenderer;
+import net.minecraft.network.chat.Component;
+import net.minecraft.ChatFormatting;
+
+import appeng.api.stacks.AmountFormat;
+import appeng.api.stacks.GenericStack;
 
 /**
  * A fluid tank slot. This slot must be constructed in the screen class, which must implement the {@link IFluidTankScreen} interface.
@@ -126,59 +135,84 @@ public class FluidTankSlot extends AbstractWidget {
         }
 
         Minecraft minecraft = Minecraft.getInstance();
+
         if (this.fluidTexture == null) {
-            var fluidType = this.content.getFluid();
-            var attributes = fluidType.getAttributes();
-            ResourceLocation textureLocation = attributes.getStillTexture(this.content);
+            var properties = this.content.getFluid().getAttributes();
+            ResourceLocation textureLocation = properties.getStillTexture(this.content);
+
             if (textureLocation != null) {
                 this.fluidTexture = minecraft.getTextureAtlas(TextureAtlas.LOCATION_BLOCKS)
                         .apply(textureLocation);
             }
         }
 
-        if (this.fluidTexture != null) {
-            poseStack.pushPose();
-            poseStack.translate(0, 0, 100);
+        if (this.fluidTexture == null) {
+            return;
+        }
 
-            int heightScaled = (int) (this.height * ((float) this.content.getAmount() / (this.maxLevel * 1000f)));
-            heightScaled = Math.min(this.height, Math.max(1, heightScaled));
-            int renderY = this.y + this.height - heightScaled;
+        float levels = (float) this.content.getAmount() / (this.maxLevel * 1000f);
+        int usedY = Math.min(this.height, (int) Math.ceil(levels * this.height));
 
-            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+        if (usedY <= 0) {
+            return;
+        }
 
-            int tintColor = this.content.getFluid().getAttributes().getColor(this.content);
-            float f = (float)(tintColor >> 16 & 255) / 255.0F;
-            float f1 = (float)(tintColor >> 8 & 255) / 255.0F;
-            float f2 = (float)(tintColor & 255) / 255.0F;
-            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(f, f1, f2, 1.0F);
+        int tintColor = this.content.getFluid().getAttributes().getColor(this.content);
 
-            minecraft.getTextureManager().bindForSetup(TextureAtlas.LOCATION_BLOCKS);
+        float red = (tintColor >> 16 & 255) / 255.0F;
+        float green = (tintColor >> 8 & 255) / 255.0F;
+        float blue = (tintColor & 255) / 255.0F;
+        float alpha = (tintColor >> 24 & 255) / 255.0F;
 
-            int remainingHeight = heightScaled;
-            int currentY = renderY;
-            while (remainingHeight > 0) {
-                int drawHeight = Math.min(16, remainingHeight);
-                int drawWidth = Math.min(16, this.width);
+        poseStack.pushPose();
+        poseStack.translate(0, 0, 100);
 
-                net.minecraft.client.gui.screens.inventory.AbstractContainerScreen.blit(
-                        poseStack,
-                        this.x,
-                        currentY,
-                        this.getBlitOffset(),
-                        drawWidth,
-                        drawHeight,
-                        this.fluidTexture
-                );
+        RenderSystem.setShader(GameRenderer::getPositionTexShader);
+        RenderSystem.setShaderTexture(0, TextureAtlas.LOCATION_BLOCKS);
+        RenderSystem.setShaderColor(red, green, blue, alpha);
 
-                remainingHeight -= drawHeight;
-                currentY += drawHeight;
+        int currentY = this.y + this.height;
+
+        float tiles = (float) usedY / this.width;
+
+        for (int i = 0; i < Math.ceil(tiles); i++) {
+            int size;
+
+            if (tiles - i > 1) {
+                size = this.width;
+            } else {
+                size = (int) Math.ceil((tiles - i) * this.width);
             }
 
-            com.mojang.blaze3d.systems.RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+            AbstractContainerScreen.blit(
+                    poseStack,
+                    this.x,
+                    currentY - size,
+                    this.getBlitOffset(),
+                    this.width,
+                    size,
+                    this.fluidTexture
+            );
 
-            poseStack.popPose();
+            currentY -= size;
+        }
+
+        RenderSystem.setShaderColor(1.0F, 1.0F, 1.0F, 1.0F);
+
+        poseStack.popPose();
+    }
+
+    public void renderTankTooltip(PoseStack poseStack, int mouseX, int mouseY) {
+        if (!this.visible || !this.active || this.tooltip.isEmpty()) {
+            return;
+        }
+
+        if (mouseX >= this.x && mouseX < this.x + this.width
+                && mouseY >= this.y && mouseY < this.y + this.height) {
+            this.screen.renderComponentTooltip(poseStack, this.tooltip, mouseX, mouseY);
         }
     }
+
     protected void updateWidgetNarration(@NotNull NarrationElementOutput narration) {}
 
     /**
@@ -205,8 +239,32 @@ public class FluidTankSlot extends AbstractWidget {
     }
 
     private void updateTooltip(FluidStack stack) {
-        // setTooltip(...)
+        if (stack.isEmpty()) {
+            this.tooltip = List.of(
+                    new TextComponent("Tank Empty"),
+                    new TextComponent("0 / " + (this.maxLevel * 1000) + " mB")
+                            .withStyle(ChatFormatting.GRAY)
+            );
+            return;
+        }
+
+        this.tooltip = List.of(
+                stack.getDisplayName(),
+
+                new TextComponent(
+                        stack.getAmount() + " / " + (this.maxLevel * 1000) + " mB"
+                ).withStyle(ChatFormatting.GRAY),
+
+                new TextComponent(
+                        getModDisplayNameFromId(
+                                net.minecraftforge.registries.ForgeRegistries.FLUIDS
+                                        .getKey(stack.getFluid()).getNamespace()
+                        )
+                ).withStyle(ChatFormatting.BLUE, ChatFormatting.ITALIC)
+        );
     }
+
+    private List<Component> tooltip = List.of();
 
     @SuppressWarnings("deprecation")
     private static String getModDisplayNameFromId(String modId) {

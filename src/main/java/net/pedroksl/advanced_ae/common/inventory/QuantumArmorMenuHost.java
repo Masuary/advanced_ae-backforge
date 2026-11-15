@@ -2,11 +2,20 @@ package net.pedroksl.advanced_ae.common.inventory;
 
 import java.util.function.BiConsumer;
 
+import appeng.api.networking.IGrid;
+import appeng.api.networking.IGridNode;
+import appeng.api.networking.security.IActionHost;
+import appeng.api.storage.ITerminalHost;
+import appeng.api.storage.MEStorage;
+import appeng.api.util.IConfigManager;
+import appeng.util.ConfigManager;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.pedroksl.advanced_ae.client.gui.QuantumArmorConfigScreen;
 import net.pedroksl.advanced_ae.common.definitions.AAEHotkeysRegistry;
 import net.pedroksl.advanced_ae.common.definitions.AAENbt;
+import net.pedroksl.advanced_ae.common.items.armors.IGridLinkedItem;
 import net.pedroksl.advanced_ae.common.items.armors.QuantumArmorBase;
 import net.pedroksl.advanced_ae.common.items.upgrades.QuantumUpgradeBaseItem;
 
@@ -18,8 +27,10 @@ import appeng.menu.ISubMenu;
 import appeng.menu.guisync.GuiSync;
 import appeng.util.inv.AppEngInternalInventory;
 import appeng.util.inv.InternalInventoryHost;
+import net.pedroksl.advanced_ae.network.packet.quantumarmor.QuantumArmorUpgradeStatePacket;
+import org.jetbrains.annotations.Nullable;
 
-public class QuantumArmorMenuHost extends ItemMenuHost implements InternalInventoryHost, ISubMenuHost {
+public class QuantumArmorMenuHost extends ItemMenuHost implements InternalInventoryHost, ISubMenuHost, ITerminalHost, IActionHost {
 
     private static final int MAX_PROCESSING_TIME = 10;
 
@@ -164,12 +175,24 @@ public class QuantumArmorMenuHost extends ItemMenuHost implements InternalInvent
         invChangeHandler = handler;
     }
 
-    public InternalInventory getInventory() {
+    public InternalInventory getInternalInventory() {
         return this.input;
     }
 
     public String getCloseHotkey() {
         return AAEHotkeysRegistry.Keys.ARMOR_CONFIG.getId();
+    }
+
+    @Override
+    public @Nullable IGridNode getActionableNode() {
+        if(this.getItemStack().getItem() instanceof IGridLinkedItem gridLinkedItem){
+            IGrid grid = gridLinkedItem.getLinkedGrid(this.getItemStack(), this.getPlayer().getLevel());
+            if(grid != null && grid.getPivot() != null) {
+                return grid.getPivot();
+            }
+        }
+
+        return null;
     }
 
     @FunctionalInterface
@@ -185,5 +208,17 @@ public class QuantumArmorMenuHost extends ItemMenuHost implements InternalInvent
     @FunctionalInterface
     public interface InventoryChangedHandler {
         void handleChange(InternalInventory inv, int slot);
+    }
+
+    private final ConfigManager configManager = new ConfigManager(() -> {});
+
+    @Override
+    public IConfigManager getConfigManager() {
+        return configManager;
+    }
+
+    @Override
+    public MEStorage getInventory() {
+        return null;
     }
 }

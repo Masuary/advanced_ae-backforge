@@ -1,9 +1,14 @@
 package net.pedroksl.advanced_ae.client;
 
+import appeng.client.render.SimpleModelLoader;
+import appeng.client.render.crafting.CraftingCubeModel;
+import net.minecraftforge.client.event.ModelRegistryEvent;
+import net.pedroksl.advanced_ae.client.renderer.AAECraftingUnitModelProvider;
 import net.pedroksl.advanced_ae.client.renderer.QuantumArmorRenderer;
 import net.pedroksl.advanced_ae.client.screens.SetAmountScreen;
+import net.pedroksl.advanced_ae.common.blocks.AAECraftingUnitType;
 import net.pedroksl.advanced_ae.common.definitions.AAEHotkeysRegistry;
-import net.pedroksl.advanced_ae.common.items.armors.QuantumArmorBase;
+import net.pedroksl.advanced_ae.common.items.armors.*;
 import net.pedroksl.advanced_ae.events.AAEClientPlayerEvents;
 import net.pedroksl.advanced_ae.registry.helpers.LibMenus;
 import org.slf4j.Logger;
@@ -42,8 +47,9 @@ public class AAEClient extends AdvancedAE {
         INSTANCE = this;
 
         eventBus.addListener(AAEClient::initItemBlockRenderTypes);
-        eventBus.addListener(AAEClient::initArmorRenderers);
         eventBus.addListener(this::clientSetup);
+        eventBus.addListener(this::modelRegistry);
+        eventBus.addListener(this::registerRenderers);
 
         MinecraftForge.EVENT_BUS.addListener((TickEvent.ClientTickEvent e) -> {
             if (e.phase == TickEvent.Phase.END) {
@@ -59,27 +65,31 @@ public class AAEClient extends AdvancedAE {
         net.pedroksl.advanced_ae.client.AAEHotkeys.INSTANCE.finalizeRegistration(net.minecraftforge.client.ClientRegistry::registerKeyBinding);
     }
 
+    private void modelRegistry(ModelRegistryEvent event) {
+        try {
+            ModelLoaderRegistry.registerLoader(
+                    AdvancedAE.makeId("block/crafting/quantum_structure_formed"),
+                    new SimpleModelLoader<>(() ->
+                            new CraftingCubeModel(
+                                    new AAECraftingUnitModelProvider(
+                                            AAECraftingUnitType.STRUCTURE))));
+        } catch (Throwable loaderErr) {
+            LOGGER.warn("AAE failed to register quantum formed model loader", loaderErr);
+        }
+    }
+
+    public void registerRenderers(EntityRenderersEvent.AddLayers event) {
+        System.out.println("Called register renderers");
+        GeoArmorRenderer.registerArmorRenderer(QuantumHelmet.class, QuantumArmorRenderer::new);
+        GeoArmorRenderer.registerArmorRenderer(QuantumChestplate.class, QuantumArmorRenderer::new);
+        GeoArmorRenderer.registerArmorRenderer(QuantumLeggings.class, QuantumArmorRenderer::new);
+        GeoArmorRenderer.registerArmorRenderer(QuantumBoots.class, QuantumArmorRenderer::new);
+    }
+
     private void clientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> {
-            try {
-
-                try {
-                    ModelLoaderRegistry.registerLoader(
-                            net.pedroksl.advanced_ae.AdvancedAE.makeId("block/crafting/quantum_structure_formed"),
-                            new appeng.client.render.SimpleModelLoader(() ->
-                                    new appeng.client.render.crafting.CraftingCubeModel(
-                                            new net.pedroksl.advanced_ae.client.renderer.AAECraftingUnitModelProvider(
-                                                    net.pedroksl.advanced_ae.common.blocks.AAECraftingUnitType.STRUCTURE))));
-                } catch (Throwable loaderErr) {
-                    LOGGER.warn("AAE failed to register quantum formed model loader", loaderErr);
-                }
-                AAEHotkeysRegistry.INSTANCE.init();
-                initScreens();
-                InitScreens.init();
-            } catch (Throwable e) {
-                LOGGER.error("AAE failed postClientSetup", e);
-                throw new RuntimeException(e);
-            }
+            AAEHotkeysRegistry.INSTANCE.init();
+            initScreens();
         });
     }
 
@@ -142,12 +152,6 @@ public class AAEClient extends AdvancedAE {
 
     @SuppressWarnings("deprecation")
     private static void initItemColours() {
-    }
-
-    private static void initArmorRenderers(EntityRenderersEvent.AddLayers event) {
-        GeoArmorRenderer.registerArmorRenderer(
-                QuantumArmorBase.class,
-                QuantumArmorRenderer::new);
     }
 
     private static void initRenderers(EntityRenderersEvent.RegisterRenderers event) {

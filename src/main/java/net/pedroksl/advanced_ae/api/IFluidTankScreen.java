@@ -20,6 +20,6 @@ public interface IFluidTankScreen {
      * @param isInsert Decides if the sound is of an insertion or extraction.
      */
     default void playDownSound(boolean isInsert) {
-        // FluidTankSlot.playDownSound(isInsert);
+        FluidTankSlot.playDownSound(isInsert);
     }
 }

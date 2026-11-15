@@ -1,6 +1,7 @@
 package net.pedroksl.advanced_ae.common.items.armors;
 
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.DoubleSupplier;
 
 import org.jetbrains.annotations.NotNull;
@@ -22,8 +23,9 @@ import appeng.api.config.AccessRestriction;
 import appeng.api.config.Actionable;
 import appeng.api.implementations.items.IAEItemPowerStorage;
 import appeng.core.localization.Tooltips;
+import software.bernie.geckolib3.item.GeoArmorItem;
 
-public class PoweredItem extends ArmorItem implements IAEItemPowerStorage {
+public class PoweredItem extends GeoArmorItem implements IAEItemPowerStorage {
 
     private static final double MIN_POWER = 0.0001;
     private static final String CURRENT_POWER_NBT_KEY = "internalCurrentPower";
@@ -37,7 +39,7 @@ public class PoweredItem extends ArmorItem implements IAEItemPowerStorage {
     }
 
     public void addToMainCreativeTab(Object parameters, Object output) {
-        java.util.function.Consumer<ItemStack> out = (java.util.function.Consumer<ItemStack>) output;
+        Consumer<ItemStack> out = (Consumer<ItemStack>) output;
         out.accept(new ItemStack(this));
 
         var charged = new ItemStack(this, 1);
@@ -67,7 +69,6 @@ public class PoweredItem extends ArmorItem implements IAEItemPowerStorage {
 
     @Override
     public int getBarColor(ItemStack stack) {
-        // This is the standard green color of full durability bars
         return Mth.hsvToRgb(1 / 3.0F, 1.0F, 1.0F);
     }
 
@@ -100,7 +101,6 @@ public class PoweredItem extends ArmorItem implements IAEItemPowerStorage {
 
     @Override
     public double getAEMaxPower(ItemStack stack) {
-        // Allow per-item-stack overrides of the maximum power storage
         var tag = stack.getTag();
         if (tag != null && tag.contains(MAX_POWER_NBT_KEY, Tag.TAG_DOUBLE)) {
             return tag.getDouble(MAX_POWER_NBT_KEY);

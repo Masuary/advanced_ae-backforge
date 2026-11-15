@@ -92,7 +92,7 @@ public enum AAEMaterials implements StringRepresentable, ArmorMaterial {
     }
 
     public String getName() {
-        return this.name;
+        return "advanced_ae:" + this.name;
     }
 
     public float getToughness() {

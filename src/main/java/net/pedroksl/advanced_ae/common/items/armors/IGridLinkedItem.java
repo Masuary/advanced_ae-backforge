@@ -1,7 +1,9 @@
 package net.pedroksl.advanced_ae.common.items.armors;
 
+import appeng.api.features.Locatables;
+import appeng.api.networking.security.IActionHost;
 import com.mojang.datafixers.util.Pair;
-
+import net.minecraft.core.BlockPos;
 import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -22,6 +24,8 @@ import appeng.api.networking.IGrid;
 import appeng.core.localization.PlayerMessages;
 import appeng.util.Platform;
 
+import java.util.OptionalLong;
+
 public interface IGridLinkedItem {
 
     Logger LOG = LoggerFactory.getLogger(IGridLinkedItem.class);
@@ -32,18 +36,12 @@ public interface IGridLinkedItem {
 
     default void updateStatus() {}
 
-    @Nullable
-    default GlobalPos getLinkedPosition(ItemStack item) {
+    default OptionalLong getGridKey(ItemStack item) {
         CompoundTag tag = item.getTag();
-        if (tag != null && tag.contains(TAG_ACCESS_POINT_POS, Tag.TAG_COMPOUND)) {
-            return GlobalPos.CODEC
-                    .decode(NbtOps.INSTANCE, tag.get(TAG_ACCESS_POINT_POS))
-                    .resultOrPartial(Util.prefix("Linked position", LOG::error))
-                    .map(Pair::getFirst)
-                    .orElse(null);
-        } else {
-            return null;
-        }
+
+        return tag != null && tag.contains("gridKey", Tag.TAG_LONG)
+                ? OptionalLong.of(tag.getLong("gridKey"))
+                : OptionalLong.empty();
     }
 
     default @Nullable IGrid getLinkedGrid(ItemStack stack, Level level) {
@@ -56,58 +54,53 @@ public interface IGridLinkedItem {
             return null;
         }
 
-        var linkedPos = getLinkedPosition(item);
-        if (linkedPos == null) {
+        OptionalLong key = getGridKey(item);
+
+        if (key.isEmpty()) {
             if (sendMessagesTo != null) {
-                sendMessagesTo.displayClientMessage(PlayerMessages.DeviceNotLinked.text(), true);
+                sendMessagesTo.displayClientMessage(
+                        PlayerMessages.DeviceNotLinked.text(), true);
             }
             return null;
         }
 
-        var linkedLevel = serverLevel.getServer().getLevel(linkedPos.dimension());
-        if (linkedLevel == null) {
+        IActionHost securityStation = (IActionHost) Locatables.securityStations()
+                .get(serverLevel, key.getAsLong());
+
+        if (securityStation == null) {
             if (sendMessagesTo != null) {
-                sendMessagesTo.displayClientMessage(PlayerMessages.DeviceNotLinked.text(), true);
+                sendMessagesTo.displayClientMessage(
+                        PlayerMessages.CommunicationError.text(), true);
             }
             return null;
         }
 
-        var be = Platform.getTickingBlockEntity(linkedLevel, linkedPos.pos());
-        if (!(be instanceof IWirelessAccessPoint accessPoint)) {
+        if(securityStation.getActionableNode() == null) {
             if (sendMessagesTo != null) {
-                sendMessagesTo.displayClientMessage(PlayerMessages.DeviceNotLinked.text(), true);
+                sendMessagesTo.displayClientMessage(
+                        PlayerMessages.CommunicationError.text(), true);
             }
             return null;
         }
 
-        var grid = accessPoint.getGrid();
-        if (grid == null) {
-            if (sendMessagesTo != null) {
-                sendMessagesTo.displayClientMessage(PlayerMessages.DeviceNotLinked.text(), true);
-            }
-        }
-        return grid;
+        return securityStation.getActionableNode().getGrid();
     }
 
     class LinkableHandler implements IGridLinkableHandler {
+
         @Override
         public boolean canLink(ItemStack stack) {
             return stack.getItem() instanceof IGridLinkedItem;
         }
 
         @Override
-        public void link(ItemStack itemStack, long pos) {
-            CompoundTag tag = itemStack.getOrCreateTag();
-            tag.put(TAG_ACCESS_POINT_POS,
-                    GlobalPos.CODEC.encodeStart(NbtOps.INSTANCE,
-                                    GlobalPos.of(net.minecraft.world.level.Level.OVERWORLD,
-                                            net.minecraft.core.BlockPos.of(pos)))
-                            .resultOrPartial(LOG::error).orElse(new CompoundTag()));
+        public void link(ItemStack itemStack, long securityKey) {
+            itemStack.getOrCreateTag().putLong("gridKey", securityKey);
         }
 
         @Override
         public void unlink(ItemStack itemStack) {
-            itemStack.removeTagKey(TAG_ACCESS_POINT_POS);
+            itemStack.removeTagKey("gridKey");
         }
     }
 }

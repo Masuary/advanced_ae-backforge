@@ -14,6 +14,8 @@ public final class AAENbt {
     public static final String PORTABLE_CELL_STACK_TAG = "portable_cell_stack";
 
     public static final String NIGHT_VISION_ACTIVATED = "night_vision_on";
+    public static final String WATER_BREATHING_ACTIVATED = "water_breathing_on";
+    public static final String JUMP_HEIGHT_ACTIVATED = "jump_height_on";
 
     public static final Map<UpgradeType, String> UPGRADE_TAG = new HashMap<>();
 

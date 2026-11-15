@@ -40,7 +40,7 @@ public enum UpgradeType {
             ApplicationType.PASSIVE_USE,
             AAEItems.JUMP_HEIGHT_CARD),
     LAVA_IMMUNITY(
-            "Lava Immunity", null, SettingType.NONE, 10, ApplicationType.PASSIVE_USE, AAEItems.LAVA_IMMUNITY_CARD),
+            "Lava Immunity", UpgradeCards::lavaImmunity, SettingType.NONE, 10, ApplicationType.PASSIVE_USE, AAEItems.LAVA_IMMUNITY_CARD),
     FLIGHT(
             "Flight",
             UpgradeCards::creativeFlight,

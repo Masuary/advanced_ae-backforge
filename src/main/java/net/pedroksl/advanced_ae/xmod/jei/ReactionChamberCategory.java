@@ -1,10 +1,7 @@
 package net.pedroksl.advanced_ae.xmod.jei;
 
 import java.util.Arrays;
-import java.util.List;
-
 import com.mojang.blaze3d.vertex.PoseStack;
-import mezz.jei.api.constants.VanillaTypes;
 import mezz.jei.api.forge.ForgeTypes;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
@@ -13,9 +10,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Ingredient;
-import net.minecraftforge.fluids.capability.CapabilityFluidHandler;
 import net.pedroksl.advanced_ae.AdvancedAE;
-import net.pedroksl.advanced_ae.client.widgets.FluidTankSlot;
 import net.pedroksl.advanced_ae.common.definitions.AAEBlocks;
 import net.pedroksl.advanced_ae.common.definitions.AAEText;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipe;
@@ -165,5 +160,10 @@ public class ReactionChamberCategory implements IRecipeCategory<ReactionChamberR
         font.draw(guiGraphics, formattedcharsequence, textX, 66, textColor);
 
         bolt.draw(guiGraphics, textX - 12, 64);
+    }
+
+    @Override
+    public ResourceLocation getUid() {
+        return RECIPE_TYPE.getUid();
     }
 }

@@ -188,8 +188,11 @@ public class QuantumArmorConfigScreen extends AEBaseScreen<QuantumArmorConfigMen
     public void refreshList(int selectedIndex, ItemStack stack) {
         this.selectedIndex = selectedIndex;
 
-        if (!stack.isEmpty() && stack.getItem() instanceof QuantumArmorBase armorBase) {
-            getPlayer().setItemSlot(armorBase.getEquipmentSlot(stack), stack);
+        if (!stack.isEmpty() && stack.getItem() instanceof QuantumArmorBase) {
+            if (selectedIndex >= 0 && selectedIndex < this.menu.slots.size()) {
+                var selectedSlot = this.menu.getSlot(selectedIndex);
+                selectedSlot.set(stack);
+            }
         }
 
         this.refreshList(stack, false);

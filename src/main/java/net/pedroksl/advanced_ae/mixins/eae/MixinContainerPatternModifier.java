@@ -78,7 +78,7 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
         for (var slot : this.getSlots(SlotSemantics.ENCODED_PATTERN)) {
             var stack = slot.getItem();
             if (stack.getItem() instanceof EncodedPatternItem pattern) {
-                var detail = pattern.decode(stack, this.getPlayer().level(), false);
+                var detail = pattern.decode(stack, this.getPlayer().getLevel(), false);
                 if (detail instanceof AEProcessingPattern process) {
                     var input = process.getSparseInputs();
                     var output = process.getOutputs();
@@ -86,7 +86,6 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
                     var replaceOutput = new GenericStack[output.length];
                     this.replace(input, replaceInput, AEItemKey.of(replace), AEItemKey.of(with));
                     this.replace(output, replaceOutput, AEItemKey.of(replace), AEItemKey.of(with));
-                    // Start edit
                     if (detail instanceof AdvProcessingPattern advPattern) {
                         var dirMap = advPattern.getDirectionMap();
                         var newDirMap = new HashMap<AEKey, Direction>();
@@ -105,7 +104,6 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
                                 PatternDetailsHelper.encodeProcessingPattern(replaceInput, replaceOutput);
                         slot.set(newPattern);
                     }
-                    // End edit
                 } else if (detail instanceof AECraftingPattern craft) {
                     var input = craft.getSparseInputs();
                     var output = craft.getPrimaryOutput();
@@ -118,10 +116,8 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
                                 itemize(output),
                                 craft.canSubstitute,
                                 craft.canSubstituteFluids);
-                        //noinspection DataFlowIssue
                         var check = new AECraftingPattern(
-                                AEItemKey.of(newPattern), this.getPlayer().level());
-                        //noinspection ConstantValue
+                                AEItemKey.of(newPattern), this.getPlayer().getLevel());
                         if (check != null) {
                             slot.set(newPattern);
                         }
@@ -146,7 +142,7 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
         for (var slot : this.getSlots(SlotSemantics.ENCODED_PATTERN)) {
             var stack = slot.getItem();
             if (stack.getItem() instanceof EncodedPatternItem pattern) {
-                var detail = pattern.decode(stack, this.getPlayer().level(), false);
+                var detail = pattern.decode(stack, this.getPlayer().getLevel(), false);
                 if (detail instanceof AEProcessingPattern process) {
                     var input = process.getSparseInputs();
                     var output = process.getOutputs();
@@ -155,7 +151,6 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
                         var mulOutput = new GenericStack[output.length];
                         modifyStacks(input, mulInput, scale, div);
                         modifyStacks(output, mulOutput, scale, div);
-                        // Start edit
                         if (detail instanceof AdvProcessingPattern advPattern) {
                             var dirMap = advPattern.getDirectionMap();
                             ItemStack newPattern =
@@ -165,7 +160,6 @@ public class MixinContainerPatternModifier extends AEBaseMenu {
                             ItemStack newPattern = PatternDetailsHelper.encodeProcessingPattern(mulInput, mulOutput);
                             slot.set(newPattern);
                         }
-                        // End edit
                     }
                 }
             }

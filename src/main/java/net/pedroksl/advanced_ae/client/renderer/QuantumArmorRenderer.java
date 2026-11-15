@@ -35,12 +35,22 @@ public class QuantumArmorRenderer
 
     public QuantumArmorRenderer() {
         super(new QuantumArmorModel());
+
+        this.headBone = "armorHead";
+        this.bodyBone = "armorBody";
+        this.rightArmBone = RIGHT_ARM;
+        this.leftArmBone = LEFT_ARM;
+        this.rightLegBone = "armorRightLeg";
+        this.leftLegBone = "armorLeftLeg";
+        this.rightBootBone = "armorRightBoot";
+        this.leftBootBone = "armorLeftBoot";
     }
 
     public void setBoneVisible(String boneName, boolean visible) {
         getGeoModelProvider()
                 .getBone(boneName)
                 .setHidden(!visible);
+
     }
 
     public void setTintColor(int color) {

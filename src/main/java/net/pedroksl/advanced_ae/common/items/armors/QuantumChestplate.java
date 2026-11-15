@@ -138,14 +138,17 @@ public class QuantumChestplate extends QuantumArmorBase implements ISubMenuHost 
     }
 
     @Override
-    public ItemMenuHost getMenuHost(Player player, int inventorySlot, ItemStack stack, @Nullable BlockPos pos) {
-        if (player.getPersistentData().contains(MENU_TYPE)
-                && player.getPersistentData().getInt(MENU_TYPE) == MenuId.STANDARD.id) {
-            player.getPersistentData().remove(MENU_TYPE);
-            return super.getMenuHost(player, inventorySlot, stack, pos);
-        }
+    public ItemMenuHost getMenuHost(
+            Player player, int inventorySlot, ItemStack stack, @Nullable BlockPos pos) {
+
+        int menuType = player.getPersistentData().getInt(MENU_TYPE);
         player.getPersistentData().remove(MENU_TYPE);
-        return new PickCraftMenuHost<>(player, inventorySlot, stack);
+
+        if (menuType == MenuId.CRAFTING.id) {
+            return new PickCraftMenuHost<>(player, inventorySlot, stack);
+        }
+
+        return super.getMenuHost(player, inventorySlot, stack, pos);
     }
 
     private AEKey targetKey(Player player) {

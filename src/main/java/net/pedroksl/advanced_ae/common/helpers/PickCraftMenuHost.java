@@ -1,5 +1,9 @@
 package net.pedroksl.advanced_ae.common.helpers;
 
+import appeng.api.storage.ITerminalHost;
+import appeng.api.storage.MEStorage;
+import appeng.api.util.IConfigManager;
+import appeng.util.ConfigManager;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.world.entity.player.Player;
@@ -12,11 +16,10 @@ import appeng.api.networking.IGrid;
 import appeng.api.networking.IGridNode;
 import appeng.api.networking.security.IActionHost;
 import appeng.api.storage.ISubMenuHost;
-import appeng.api.implementations.blockentities.IWirelessAccessPoint;
 import appeng.menu.AEBaseMenu;
 import appeng.menu.ISubMenu;
 
-public class PickCraftMenuHost<T> extends ItemMenuHost implements ISubMenuHost, IActionHost {
+public class PickCraftMenuHost<T> extends ItemMenuHost implements ISubMenuHost, IActionHost, ITerminalHost {
 
     @Nullable
     private IWirelessAccessPoint currentAccessPoint;
@@ -69,5 +72,17 @@ public class PickCraftMenuHost<T> extends ItemMenuHost implements ISubMenuHost, 
     @Override
     public ItemStack getMainMenuIcon() {
         return getItemStack();
+    }
+
+    private final ConfigManager configManager = new ConfigManager(() -> {});
+
+    @Override
+    public IConfigManager getConfigManager() {
+        return configManager;
+    }
+
+    @Override
+    public MEStorage getInventory() {
+        return null;
     }
 }

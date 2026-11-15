@@ -35,7 +35,6 @@ public class ReactionChamberScreen extends UpgradeableScreen<ReactionChamberMenu
     private static final int TANKS_HEIGHT = 58;
 
     private final ProgressBar pb;
-    //private final SettingToggleButton<YesNo> autoExportBtn;
     private final ToolbarActionButton outputConfigure;
     private final AlertWidget powerAlert;
 
@@ -48,10 +47,6 @@ public class ReactionChamberScreen extends UpgradeableScreen<ReactionChamberMenu
 
         this.pb = new ProgressBar(this.menu, style.getImage("progressBar"), ProgressBar.Direction.VERTICAL);
         widgets.add("progressBar", this.pb);
-
-        // 1.18 Compatible ServerSettingToggleButton
-      //  this.autoExportBtn = new ServerSettingToggleButton<>(Settings.AUTO_EXPORT, YesNo.NO);
-       // this.addToLeftToolbar(autoExportBtn);
 
         this.outputConfigure =
                 new ToolbarActionButton(AddonActionItems.DIRECTIONAL_OUTPUT, btn -> menu.configureOutput());
@@ -101,15 +96,25 @@ public class ReactionChamberScreen extends UpgradeableScreen<ReactionChamberMenu
     }
 
     @Override
+    public void render(PoseStack poseStack, int mouseX, int mouseY, float partialTick) {
+        super.render(poseStack, mouseX, mouseY, partialTick);
+
+        if (this.inputSlot != null) {
+            this.inputSlot.renderTankTooltip(poseStack, mouseX, mouseY);
+        }
+
+        if (this.outputSlot != null) {
+            this.outputSlot.renderTankTooltip(poseStack, mouseX, mouseY);
+        }
+    }
+
+    @Override
     protected void updateBeforeRender() {
         super.updateBeforeRender();
 
         int progress = this.menu.getCurrentProgress() * 100 / this.menu.getMaxProgress();
         this.pb.setFullMsg(new TextComponent(progress + "%"));
 
-       // if (this.autoExportBtn != null) {
-       //     this.autoExportBtn.set(getMenu().getAutoExport());
-       // }
         if (this.outputConfigure != null) {
             this.outputConfigure.setVisibility(getMenu().getAutoExport() == YesNo.YES);
         }
@@ -150,8 +155,7 @@ public class ReactionChamberScreen extends UpgradeableScreen<ReactionChamberMenu
             if (this.visible) {
                 this.powerAlert.dest(this.x, this.y).blit(poseStack, 255);
                 if (this.isHovered && tooltipLines != null) {
-                    // Render tooltip in 1.18
-                    // (Managed via screen-level tooltip rendering or standard tooltip hooks)
+
                 }
             }
         }

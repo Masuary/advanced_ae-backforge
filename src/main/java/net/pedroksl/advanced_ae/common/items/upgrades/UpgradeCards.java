@@ -1,4 +1,10 @@
 package net.pedroksl.advanced_ae.common.items.upgrades;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraftforge.event.entity.living.LivingHurtEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.pedroksl.advanced_ae.AdvancedAE;
 import net.pedroksl.advanced_ae.common.Addons;
 
 import java.util.ArrayList;
@@ -63,12 +69,35 @@ public class UpgradeCards {
     }
 
     public static boolean swimSpeed(Level level, Player player, ItemStack stack) {
-        if (player.isInWaterOrBubble()) {
-            var upgrade = UpgradeType.SWIM_SPEED;
-            if (stack.getItem() instanceof QuantumLeggings legs && legs.isUpgradeEnabledAndPowered(stack, upgrade)) {
-                return processMovementSpeed(upgrade, player, false, stack, null);
+        if (player.isInWaterOrBubble()
+                && stack.getItem() instanceof QuantumLeggings legs
+                && legs.isUpgradeEnabledAndPowered(stack, UpgradeType.SWIM_SPEED)) {
+
+            var value = UpgradeType.SWIM_SPEED.getSettings().multiplier
+                    * legs.getUpgradeValue(stack, UpgradeType.SWIM_SPEED, 5);
+
+            if (value > 0) {
+                value /= 25f;
+
+                if (player.zza < 0F) {
+                    value /= 2f;
+                }
+
+                player.moveRelative(
+                        value,
+                        new Vec3(
+                                Math.signum(player.xxa),
+                                Math.signum(player.yya),
+                                Math.signum(player.zza)
+                        )
+                );
+
+                player.hasImpulse = true;
+
+                return true;
             }
         }
+
         return false;
     }
 
@@ -147,18 +176,47 @@ public class UpgradeCards {
         return false;
     }
 
+    public static boolean lavaImmunity(Level level, Player player, ItemStack stack) {
+        if (stack.getItem() instanceof QuantumChestplate chestplate
+                && chestplate.isUpgradeEnabledAndPowered(stack, UpgradeType.LAVA_IMMUNITY)) {
+
+            if (player.isInLava()) {
+                player.clearFire();
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+
+
     public static boolean jumpHeight(Level level, Player player, ItemStack stack) {
         if (!player.isInWaterOrBubble() && !player.isFallFlying()) {
             var upgrade = UpgradeType.JUMP_HEIGHT;
-            if (stack.getItem() instanceof QuantumBoots boots && boots.isUpgradeEnabledAndPowered(stack, upgrade)) {
-                var value = boots.getUpgradeValue(stack, UpgradeType.JUMP_HEIGHT, -1) / 8f;
-                if (value > 0) {
-                    if (player.isSprinting()) value *= 2;
-                    player.moveRelative(value, new Vec3(0, 1, 0));
+
+            if (stack.getItem() instanceof QuantumBoots boots
+                    && boots.isUpgradeEnabledAndPowered(stack, upgrade)) {
+
+                var value = boots.getUpgradeValue(stack, upgrade, -1) / 8f;
+
+                if (value > 0 && player.isOnGround()) {
+                    if (player.isSprinting()) {
+                        value *= 2;
+                    }
+
+                    player.setDeltaMovement(
+                            player.getDeltaMovement().x,
+                            value,
+                            player.getDeltaMovement().z
+                    );
+
+                    player.hasImpulse = true;
                     return true;
                 }
             }
         }
+
         return false;
     }
 
@@ -166,7 +224,7 @@ public class UpgradeCards {
         if (player.getFoodData().needsFood()
                 && stack.getItem() instanceof QuantumHelmet helmet
                 && helmet.isUpgradeEnabledAndPowered(stack, UpgradeType.AUTO_FEED)
-                && helmet.getLinkedPosition(stack) != null) {
+                && helmet.getGridKey(stack).isPresent()) {
             var grid = helmet.getLinkedGrid(stack, level, player);
             if (grid != null) {
                 var storage = grid.getStorageService();
@@ -208,7 +266,7 @@ public class UpgradeCards {
     public static boolean autoStock(Level level, Player player, ItemStack stack) {
         if (stack.getItem() instanceof QuantumHelmet helmet
                 && helmet.isUpgradeEnabledAndPowered(stack, UpgradeType.AUTO_STOCK)
-                && helmet.getLinkedPosition(stack) != null) {
+                && helmet.getGridKey(stack).isPresent()) {
             if (player.containerMenu != null) {
                 if (!player.containerMenu.getCarried().isEmpty()) {
                     return false;
@@ -328,7 +386,7 @@ public class UpgradeCards {
     public static boolean recharging(Level level, Player player, ItemStack stack) {
         if (stack.getItem() instanceof QuantumArmorBase armor
                 && armor.isUpgradeEnabledAndPowered(stack, UpgradeType.CHARGING)
-                && armor.getLinkedPosition(stack) != null) {
+                && armor.getGridKey(stack).isPresent()) {
             MutableObject<Component> errorHolder = new MutableObject<>();
             var grid = armor.getLinkedGrid(stack, level, player);
             if (grid != null) {
@@ -385,5 +443,23 @@ public class UpgradeCards {
                 }
             }
         });
+    }
+
+    public static boolean waterBreathing(Level level, Player player, ItemStack stack) {
+        if (stack.getItem() instanceof QuantumHelmet helmet
+                && helmet.isUpgradeEnabledAndPowered(stack, UpgradeType.WATER_BREATHING)) {
+
+            player.addEffect(new MobEffectInstance(
+                    MobEffects.WATER_BREATHING,
+                    220,
+                    0,
+                    true,
+                    false
+            ));
+
+            return true;
+        }
+
+        return false;
     }
 }

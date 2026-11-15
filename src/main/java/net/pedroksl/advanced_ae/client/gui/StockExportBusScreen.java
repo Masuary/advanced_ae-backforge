@@ -3,7 +3,6 @@ package net.pedroksl.advanced_ae.client.gui;
 import java.util.ArrayList;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import net.minecraft.world.inventory.ClickType;
 import net.pedroksl.advanced_ae.mixins.AbstractContainerScreenAccessor;
 import org.jetbrains.annotations.NotNull;
 import net.minecraft.network.chat.Component;
@@ -74,7 +73,7 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
     @Override
     public boolean keyPressed(int keyCode, int scanCode, int modifiers) {
         if (this.minecraft != null && this.minecraft.options.keyPickItem.matches(keyCode, scanCode)) {
-            if (this.isValidSlot(this.hoveredSlot)) {
+            if (hoveredSlot != null) {
                 this.menu.openAmountMenu(this.hoveredSlot.index);
                 return true;
             }
@@ -84,11 +83,9 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
 
     @Override
     public boolean mouseClicked(double xCoord, double yCoord, int btn) {
-        assert this.minecraft != null;
-
-        if (this.minecraft.options.keyPickItem.matchesMouse(btn)) {
+        if (this.minecraft != null && this.minecraft.options.keyPickItem.matchesMouse(btn)) {
             Slot slot = ((AbstractContainerScreenAccessor)this).invokeFindSlot(xCoord, yCoord);
-            if (this.isValidSlot(slot)) {
+            if (slot != null) {
                 this.menu.openAmountMenu(slot.index);
                 return true;
             }
@@ -97,14 +94,20 @@ public class StockExportBusScreen<M extends StockExportBusMenu> extends Upgradea
         return super.mouseClicked(xCoord, yCoord, btn);
     }
 
-    @Override
-    protected void slotClicked(@NotNull Slot slot, int slotId, int mouseButton, @NotNull ClickType type) {
-        if (type == ClickType.CLONE && this.isValidSlot(slot)) {
-            this.menu.openAmountMenu(slot.index);
-            return;
-        }
-        super.slotClicked(slot, slotId, mouseButton, type);
-    }
+//
+//    @Override
+//    protected void slotClicked(@NotNull Slot slot, int slotId, int mouseButton, @NotNull ClickType type) {
+//        System.out.println("Slot pressed");
+//        if(this.minecraft != null) {
+//            System.out.println(type == ClickType.CLONE);
+//        }
+//        System.out.println(this.isValidSlot(this.hoveredSlot));
+//        if (type == ClickType.CLONE && this.isValidSlot(slot)) {
+//            this.menu.openAmountMenu(slot.index);
+//            return;
+//        }
+//        super.slotClicked(slot, slotId, mouseButton, type);
+//    }
 
     @Override
     protected void renderTooltip(@NotNull PoseStack guiGraphics, int x, int y) {

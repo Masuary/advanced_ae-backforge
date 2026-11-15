@@ -113,7 +113,7 @@ public class QuantumArmorBase extends PoweredItem implements IMenuItem, IUpgrade
 
         appendExtraHoverText(stack, context, lines, advancedTooltips);
 
-        if (getLinkedPosition(stack) == null) {
+        if (getGridKey(stack).isEmpty()) {
             lines.add(Tooltips.of(GuiText.Unlinked, Tooltips.RED));
         } else {
             lines.add(Tooltips.of(GuiText.Linked, Tooltips.GREEN));

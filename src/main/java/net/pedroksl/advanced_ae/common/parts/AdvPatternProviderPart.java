@@ -4,6 +4,9 @@ import java.util.EnumSet;
 import java.util.List;
 
 import appeng.helpers.iface.PatternProviderLogic;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -71,6 +74,11 @@ public class AdvPatternProviderPart extends AEBasePart implements AdvPatternProv
     public void onMainNodeStateChanged(IGridNodeListener.State reason) {
         super.onMainNodeStateChanged(reason);
         this.logic.onMainNodeStateChanged();
+    }
+
+    @Override
+    public Component getCustomInventoryName() {
+       return new TextComponent("Advanced Extended Pattern Provider");
     }
 
     @Override

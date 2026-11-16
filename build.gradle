@@ -136,7 +136,7 @@ sourceSets.main {
         exclude 'net/pedroksl/advanced_ae/mixins/eae/**'
         exclude 'net/pedroksl/advanced_ae/mixins/apoth/**'
         exclude 'net/pedroksl/advanced_ae/mixins/appmek/**'
-        exclude 'net/pedroksl/advanced_ae/mixins/jade/**'
+        exclude 'net/pedroksl/advanced_ae/mixins/ae2wtlib/**'
     }
 }
 
@@ -167,6 +167,7 @@ dependencies {
     implementation fg.deobf("curse.maven:applied-energistics-2-wireless-terminals-459929:4071160")
     implementation fg.deobf("curse.maven:curios-309927:4985315")
     implementation fg.deobf("curse.maven:jei-238222:8829822")
+    implementation fg.deobf("curse.maven:jade-324717:5079263")
     // Example mod dependency with JEI - using fg.deobf() ensures the dependency is remapped to your development mappings
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
     // compileOnly fg.deobf("mezz.jei:jei-${mc_version}-common-api:${jei_version}")

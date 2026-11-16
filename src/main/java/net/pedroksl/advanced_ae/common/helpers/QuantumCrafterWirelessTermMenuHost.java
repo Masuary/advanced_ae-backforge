@@ -25,6 +25,6 @@ public class QuantumCrafterWirelessTermMenuHost extends WTMenuHost implements IQ
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AAEItems.QUANTUM_CRAFTER_WIRELESS_TERMINAL.stack();
+        return ItemStack.EMPTY;
     }
 }

@@ -1,5 +1,8 @@
 package net.pedroksl.advanced_ae.common.parts;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextComponent;
+import net.minecraft.network.chat.TranslatableComponent;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.pedroksl.advanced_ae.AdvancedAE;
@@ -41,5 +44,10 @@ public class SmallAdvPatternProviderPart extends AdvPatternProviderPart {
         } else {
             return this.isPowered() ? MODELS_ON : MODELS_OFF;
         }
+    }
+
+    @Override
+    public Component getCustomInventoryName() {
+        return new TextComponent("Advanced Pattern Provider");
     }
 }

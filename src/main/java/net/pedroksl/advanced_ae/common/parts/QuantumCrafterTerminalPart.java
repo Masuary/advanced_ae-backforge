@@ -80,6 +80,6 @@ public class QuantumCrafterTerminalPart extends AbstractDisplayPart implements I
 
     @Override
     public ItemStack getMainMenuIcon() {
-        return AAEItems.QUANTUM_CRAFTER_TERMINAL.stack();
+        return ItemStack.EMPTY;
     }
 }

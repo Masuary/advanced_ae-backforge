@@ -1,6 +1,8 @@
 package net.pedroksl.advanced_ae.common.blocks;
 
 
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.material.Material;
 import net.pedroksl.advanced_ae.common.definitions.AAEBlockEntities;
 
 
@@ -38,7 +40,7 @@ public class AdvPatternProviderBlock extends AEBaseEntityBlock<AdvPatternProvide
     public static final BooleanProperty CONNECTION_STATE = BooleanProperty.create("connection_state");
 
     public AdvPatternProviderBlock() {
-        super(appeng.block.AEBaseBlock.defaultProps(net.minecraft.world.level.material.Material.METAL));
+        super(appeng.block.AEBaseBlock.defaultProps(Material.METAL));
         registerDefaultState(
                 defaultBlockState().setValue(PUSH_DIRECTION, PushDirection.ALL).setValue(CONNECTION_STATE, false));
     }
@@ -99,11 +101,12 @@ public class AdvPatternProviderBlock extends AEBaseEntityBlock<AdvPatternProvide
     }
 
     public void setSide(Level level, BlockPos pos, Direction facing) {
+
     }
 
     @Override
-    public net.minecraft.world.level.block.entity.BlockEntity newBlockEntity(
-            net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState state) {
+    public BlockEntity newBlockEntity(
+            BlockPos pos, BlockState state) {
         return AAEBlockEntities.ADV_PATTERN_PROVIDER.get().create(pos, state);
     }
 }

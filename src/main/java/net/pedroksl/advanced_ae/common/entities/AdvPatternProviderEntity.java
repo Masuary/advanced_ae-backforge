@@ -3,6 +3,8 @@ package net.pedroksl.advanced_ae.common.entities;
 import java.util.*;
 
 import appeng.helpers.iface.PatternProviderLogic;
+import net.pedroksl.advanced_ae.common.blocks.SmallAdvPatternProviderBlock;
+import net.pedroksl.advanced_ae.common.parts.SmallAdvPatternProviderPart;
 import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.core.BlockPos;
@@ -52,6 +54,10 @@ public class AdvPatternProviderEntity extends AENetworkBlockEntity implements Ad
     }
 
     protected AdvPatternProviderLogic createLogic() {
+        if(this.getBlockState().getBlock() instanceof SmallAdvPatternProviderBlock) {
+            return new AdvPatternProviderLogic(this.getMainNode(), this, 9);
+        }
+
         return new AdvPatternProviderLogic(this.getMainNode(), this);
     }
 

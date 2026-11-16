@@ -61,16 +61,16 @@ public class AAEItems extends ItemRegistry {
             part("ME Advanced IO Bus", "advanced_io_bus_part", AdvancedIOBusPart.class, AdvancedIOBusPart::new);
     public static final LibItemDefinition<PartItem<ThroughputMonitorPart>> THROUGHPUT_MONITOR = part(
             "ME Throughput Monitor", "throughput_monitor", ThroughputMonitorPart.class, ThroughputMonitorPart::new);
-    public static final LibItemDefinition<PartItem<QuantumCrafterTerminalPart>> QUANTUM_CRAFTER_TERMINAL = part(
-            "Quantum Crafter Terminal",
-            "quantum_crafter_terminal",
-            QuantumCrafterTerminalPart.class,
-            QuantumCrafterTerminalPart::new);
-    public static final LibItemDefinition<WirelessTerminalItem> QUANTUM_CRAFTER_WIRELESS_TERMINAL = conditionalItem(
-            Addons.AE2WTLIB,
-            "Wireless Quantum Crafter Terminal",
-            "wireless_quantum_crafter_terminal",
-            "net.pedroksl.advanced_ae.common.items.QuantumCrafterWirelessTerminalItem");
+//    public static final LibItemDefinition<PartItem<QuantumCrafterTerminalPart>> QUANTUM_CRAFTER_TERMINAL = part(
+//            "Quantum Crafter Terminal",
+//            "quantum_crafter_terminal",
+//            QuantumCrafterTerminalPart.class,
+//            QuantumCrafterTerminalPart::new);
+//    public static final LibItemDefinition<WirelessTerminalItem> QUANTUM_CRAFTER_WIRELESS_TERMINAL = conditionalItem(
+//            Addons.AE2WTLIB,
+//            "Wireless Quantum Crafter Terminal",
+//            "wireless_quantum_crafter_terminal",
+//            "net.pedroksl.advanced_ae.common.items.QuantumCrafterWirelessTerminalItem");
 
     public static final LibItemDefinition<AdvProcessingPatternItem> ADV_PROCESSING_PATTERN =
             item("Advanced Processing Pattern", "adv_processing_pattern", AdvProcessingPatternItem::new);
